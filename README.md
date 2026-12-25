@@ -9,21 +9,21 @@ pre-approved safe commands, a first commit, and a private GitHub backup.
 /setup  →  /scope  →  /plan  →  /build  →  /review  →  /qa  →  /security  →  /ship
 ```
 
-## Install (once per computer)
+## Install
 
-Clone it into your personal Claude Code skills folder:
+**Claude Code (terminal or desktop app):** run this once, in any session:
 
-```powershell
-# Windows (PowerShell)
-git clone https://github.com/prathamplaystore/claude-setup "$HOME\.claude\skills\setup"
+```
+/plugin install project-setup --marketplace prathamplaystore/claude-setup
 ```
 
-```bash
-# macOS / Linux
-git clone https://github.com/prathamplaystore/claude-setup ~/.claude/skills/setup
-```
+**claude.ai and cloud projects:** add the plugin to your account at
+claude.ai/customize/plugins, so cloud sessions can use it too.
 
-Update later with `git pull` in that folder. Python 3 must be on your PATH for the format hook.
+**Manual alternative:** copy `skills/setup` from this repo to your personal skills folder
+(`~/.claude/skills/setup` on macOS/Linux, `%USERPROFILE%\.claude\skills\setup` on Windows).
+
+Python 3 must be on your PATH for the format hook.
 
 ## Use
 
@@ -34,6 +34,7 @@ Open Claude Code in any project folder and type:
 ```
 
 For an empty folder, add what you're building: `/setup a habit tracker web app`.
+If another `/setup` exists, use the plugin's full name: `/project-setup:setup`.
 Claude asks to write into the project's `.claude/` folder once; approve it.
 
 ## What it does
@@ -101,22 +102,24 @@ To turn it off, delete the `hooks` block in `.claude/settings.json`.
 ## What's in this repo
 
 ```
-SKILL.md                 the /setup instructions
-template/                what /setup copies into a project
+.claude-plugin/          plugin and marketplace manifests (plugin name: project-setup)
+skills/setup/SKILL.md    the /setup instructions
+skills/setup/template/   what /setup copies into a project
   CLAUDE.md  TODOS.md
   .claude/settings.json  .claude/hooks/format.py
   .claude/skills/        scope plan build review qa security ship verify test-audit maintain looks
   .claude/agents/        reviewer qa security test-audit looks
 ```
 
-To customise, edit the files in `template/`. Agents use your session's model
-(`model: inherit`); set `model: sonnet` in `template/.claude/agents/*.md` to make the checks
+To customise, edit the files in `skills/setup/template/`. Agents use your session's model
+(`model: inherit`); set `model: sonnet` in `skills/setup/template/.claude/agents/*.md` to make the checks
 cheaper.
 
 ## Troubleshooting
 
-- **`/setup` isn't in the `/` menu:** check the folder is `~/.claude/skills/setup` with
-  `SKILL.md` directly inside, then run `/reload-skills`.
+- **`/setup` isn't in the `/` menu:** check the plugin is installed and enabled (`/plugin`), or
+  for a manual install that `SKILL.md` sits directly in `~/.claude/skills/setup`. Then run
+  `/reload-skills`.
 - **The new commands don't show after setup:** run `/reload-skills`.
 - **A step says a command doesn't exist:** run `/setup` again; it re-detects and fixes
   `CLAUDE.md`.

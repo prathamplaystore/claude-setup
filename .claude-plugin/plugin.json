@@ -1,0 +1,8 @@
+{
+  "name": "project-setup",
+  "version": "0.1.0",
+  "description": "One /setup command that gets any project ready for Claude Code: CLAUDE.md, a staged build workflow with independent reviewers, a format hook, a to-do list and a private backup.",
+  "author": { "name": "prathamplaystore" },
+  "homepage": "https://github.com/prathamplaystore/claude-setup",
+  "license": "MIT"
+}

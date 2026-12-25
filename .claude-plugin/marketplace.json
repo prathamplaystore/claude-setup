@@ -1,0 +1,14 @@
+{
+  "name": "prathamplaystore",
+  "description": "Claude Code plugins by prathamplaystore.",
+  "owner": {
+    "name": "prathamplaystore"
+  },
+  "plugins": [
+    {
+      "name": "project-setup",
+      "source": "./",
+      "description": "One /setup command that gets any project ready for Claude Code."
+    }
+  ]
+}
