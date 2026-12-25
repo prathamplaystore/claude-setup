@@ -19,5 +19,5 @@ After the user confirms:
 1. Commit the code together with `docs/sdlc/` (the worksheet ships with the work).
 2. Add an annotated tag `sdlc/<feature-slug>` (slug from scope.md).
 3. Push the branch and tag to `origin` if it exists. Never deploy unless the user asks.
-4. Before committing, check that every correction from this cycle is in "Mistakes to avoid"
-   in CLAUDE.md; add any that are missing, and include them in the commit.
+4. List any open `You: confirm CLAUDE.md rule` items in `TODOS.md` and ask about each. Write
+   the confirmed ones to CLAUDE.md, remove all answered ones, and include both in the commit.

@@ -22,7 +22,9 @@ If a command here fails as "not found", find the real one, fix this file, and re
 - <TODO: from the repo's layout and linters>
 - Small, reviewable diffs; tests for new behaviour.
 - Docs in `docs/` open with a 7-line summary, so `head -7` tells a reader if it's the right doc.
-- Out-of-scope work you notice goes in `TODOS.md` (one dated line). Don't start it unasked.
+- Open work lives in `TODOS.md`, each line starting **You:** or **Claude:**. Out-of-scope finds
+  go there too; don't start them unasked. When a turn ends with work open, finish with a short
+  numbered **Pending** list from it, "You:" items first.
 
 ## Workflow
 Stages run one at a time, only when the user invokes them, and each writes
@@ -36,6 +38,7 @@ Stages run one at a time, only when the user invokes them, and each writes
 - If scope grows mid-stage, STOP and flag it.
 
 ## Mistakes to avoid
-Whenever the user corrects you, or you find you got something wrong, add one line here
-straight away (no need to ask) and tell the user you added it.
+Rules get here only with the user's OK. When the user corrects you or you spot your own
+mistake, add `You: confirm CLAUDE.md rule: <one-line rule>` to `TODOS.md` and ask. On yes,
+write it here and remove the to-do; on no, just remove it. One-off denials aren't rules.
 - (none yet)

@@ -90,8 +90,11 @@ To turn it off, delete the `hooks` block in `.claude/settings.json`.
   read it. That's where changing your mind is cheap: say what to change, or type the next step.
 - One feature per cycle. For a one-line tweak, `/build` and `/review` are enough; anything
   touching auth, payments or data gets every step.
-- When you correct Claude, it adds a line to "Mistakes to avoid" in `CLAUDE.md` by itself and
-  tells you, so the next session doesn't repeat it. `/ship` checks nothing was missed.
+- Open work lives in `TODOS.md`, tagged **You:** or **Claude:**, and Claude ends a turn that
+  leaves work open with a numbered **Pending** list.
+- When you correct Claude, it proposes a one-line rule for "Mistakes to avoid" as a to-do and
+  asks you. Only rules you confirm go into `CLAUDE.md`, so one-off denials don't bloat it.
+  `/ship` asks about any still waiting.
 - Run features in parallel sessions, each in its own git worktree (`claude -w`).
 - Schedule `/maintain` weekly if you like, e.g. `/schedule every Monday 9am: /maintain`.
 
