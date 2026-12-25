@@ -73,4 +73,7 @@ The first time you set up a project with a format hook, also explain it in two l
 > turn it off by deleting the `hooks` block in `.claude/settings.json`.
 
 Don't repeat that explanation when re-running /setup on a project that already has the hook.
+The next step happens in THIS session: tell the user to type `/scope <idea>` here. Never tell
+them to open a new session or window for a folder this session is already in. If the work ran
+somewhere else (a cloud copy, another thread), say which folder and session to continue in.
 If the new commands don't show in the `/` menu, run `/reload-skills`. Then stop.
