@@ -1,0 +1,76 @@
+---
+name: setup
+description: Set up any project for Claude Code in one go — detect or scaffold the stack, fill CLAUDE.md, add the staged workflow (/scope → /ship), shared permissions, a format hook, /verify, and a private GitHub backup. Use when the user runs /setup.
+argument-hint: [what you're building, for an empty folder]
+disable-model-invocation: true
+---
+
+# /setup
+
+Make the current folder ready, with as few questions as possible. Hint (may be empty):
+$ARGUMENTS
+
+Everything to copy lives in `template/` next to this file (normally
+`~/.claude/skills/setup/template/`).
+
+## 1. Detect or scaffold
+
+Look at the folder, ignoring `.claude/`, `CLAUDE.md`, `TODOS.md`, `docs/` and `.git/`.
+
+- **Existing project** (a manifest or source code): detect the language, package manager
+  (from the lockfile), frameworks, and the REAL commands for install, dev, lint, format,
+  type-check, test and build. Don't invent scripts. If there's no test or lint setup, say
+  so in CLAUDE.md ("none yet — /plan should propose one").
+- **Empty folder**: ask ONE question, "What are you building? One sentence is enough."
+  (skip it if the hint already says). Pick the stack yourself, no menu:
+  web app → Vite + React + TypeScript, Vitest, ESLint + Prettier, Playwright;
+  API → TypeScript + Express (FastAPI if they mention Python);
+  CLI → one Node or Python package with tests. Scaffold a running "hello" version.
+
+Classify the project: web app, API/service, CLI/library, or script.
+
+## 2. Install the workflow
+
+1. **Git**: `git init` if needed. `.gitignore` must cover dependencies, build output, `.env*`,
+   `*.pem`, `*.p12`, `*.key` and `.claude/settings.local.json`. Anchor build-output rules to
+   the root (`/build/`, `/dist/`) so they don't hide `.claude/skills/build/`. If a PARENT folder is a git
+   repo, still make one here and never commit to the parent.
+2. **Copy `template/`** into the project root with ONE shell command, so the user approves
+   writing into `.claude/` once instead of file by file. Use no-clobber so nothing that
+   exists is overwritten: `cp -rn <skill-dir>/template/. .` (bash) or, in PowerShell,
+   `robocopy <skill-dir>\template . /E /XC /XN /XO`. Then merge by hand only where the project
+   already had a file: keep its own CLAUDE.md content and settings, add what's missing.
+3. **Fill CLAUDE.md**: name, one-line description, stack, project type, the real commands,
+   conventions from the repo's layout and linters. Keep the Workflow, Hard rules and
+   Mistakes to avoid sections. No `<TODO>` may remain.
+4. **Fill `.claude/settings.json`**: add the detected lint, format, type-check, test and
+   build commands to `permissions.allow`. Never pre-allow deploys, migrations, publishing
+   or anything destructive. If the project has no formatter, set one up with the stack's
+   usual tool (ruff, prettier, gofmt...) or remove the `hooks` block.
+5. Create `docs/sdlc/`. Run install, then the checks from CLAUDE.md. If a command fails,
+   fix CLAUDE.md, not the definition of success.
+6. **Commit** as `chore: project setup via /setup`.
+7. **Backup**: if `gh` is logged in and there's no `origin`, create a PRIVATE repo and push
+   (`gh repo create <folder-name> --private --source . --push`). Never public unless asked.
+
+## 3. Tell the user
+
+Keep it short: what was detected or scaffolded, anything odd, and the backup URL. Then:
+
+```
+/scope <idea>   sharpen the idea and define "done"     → docs/sdlc/scope.md
+/plan           design, files, edge cases; no code     → plan.md
+/build          implement until /verify passes          → build-notes.md
+/review  /qa  /security   independent checks, each in a fresh context
+/ship           check every gate, commit, tag, push
+/verify any time · /test-audit monthly · /maintain weekly · /looks when UI changed
+```
+
+The first time you set up a project with a format hook, also explain it in two lines:
+
+> **Format hook:** after every file Claude edits, your formatter (e.g. ruff or prettier) runs
+> on that file, so the code stays tidy without asking. It never blocks an edit, and you can
+> turn it off by deleting the `hooks` block in `.claude/settings.json`.
+
+Don't repeat that explanation when re-running /setup on a project that already has the hook.
+If the new commands don't show in the `/` menu, run `/reload-skills`. Then stop.

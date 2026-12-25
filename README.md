@@ -1,0 +1,128 @@
+# claude-setup
+
+**One command that gets any project ready for [Claude Code](https://claude.com/claude-code).**
+Type `/setup` in a new or existing folder, approve once, and the project gets a filled-in
+`CLAUDE.md`, a step-by-step build workflow with independent reviewers, a format hook,
+pre-approved safe commands, a first commit, and a private GitHub backup.
+
+```
+/setup  →  /scope  →  /plan  →  /build  →  /review  →  /qa  →  /security  →  /ship
+```
+
+## Install (once per computer)
+
+Clone it into your personal Claude Code skills folder:
+
+```powershell
+# Windows (PowerShell)
+git clone https://github.com/prathamplaystore/claude-setup "$HOME\.claude\skills\setup"
+```
+
+```bash
+# macOS / Linux
+git clone https://github.com/prathamplaystore/claude-setup ~/.claude/skills/setup
+```
+
+Update later with `git pull` in that folder. Python 3 must be on your PATH for the format hook.
+
+## Use
+
+Open Claude Code in any project folder and type:
+
+```
+/setup
+```
+
+For an empty folder, add what you're building: `/setup a habit tracker web app`.
+Claude asks to write into the project's `.claude/` folder once; approve it.
+
+## What it does
+
+1. **Detects your stack**: language, package manager, frameworks and the real commands for
+   install, dev, lint, format, type-check, test and build. In an empty folder it asks one
+   question and scaffolds a small working project instead.
+2. **Writes `CLAUDE.md`** with those commands, your conventions, hard rules, and a
+   "Mistakes to avoid" list that grows whenever Claude gets something wrong.
+3. **Adds the workflow** to the project's `.claude/` folder (details below).
+4. **Pre-approves safe commands** in `.claude/settings.json`: your test, lint and build
+   commands and read-only git. Deploys, migrations and anything destructive are never
+   pre-approved.
+5. **Adds a format hook** (below).
+6. **Runs the checks**, commits as `chore: project setup via /setup`, and, if the GitHub CLI
+   is logged in and there's no remote yet, creates a **private** repo and pushes.
+
+Everything it adds lives inside the project, so the setup is shared through git.
+
+## The workflow
+
+Each step does one job, writes its result to `docs/sdlc/<step>.md`, and stops so you can read
+it. Steps only run when you type them, so they cost nothing in context until then.
+
+| Command | What it does |
+|---|---|
+| `/scope <idea>` | Sharpens the idea, cuts scope, defines what "done" means |
+| `/plan` | Design, files to touch, edge cases and test strategy. No code |
+| `/build` | Implements the plan and keeps going until `/verify` passes |
+| `/review` | Adversarial code review of the diff, in a fresh isolated context |
+| `/qa` | End-to-end tests against the running app (browser, API or CLI) |
+| `/security` | OWASP / STRIDE audit of the change |
+| `/ship` | Checks every gate, then commits, tags and pushes once you confirm |
+| `/verify` | Lint, types, tests and build, any time |
+| `/test-audit` | Finds tests that pass without proving anything (monthly) |
+| `/maintain` | One small clean-up: dead code, flaky tests, docs drift, CI speed, bundle size, fuzzing |
+| `/looks` | Pixel-compares the UI against baseline screenshots (when the UI changed) |
+
+`/review`, `/qa` and `/security` run as separate agents that read the plan and the diff from
+disk, not the chat that wrote the code, so they can't rubber-stamp it. If one says
+**NOT READY**, go back to `/build`, then re-run that check.
+
+## The format hook
+
+After every file Claude edits, your formatter runs on just that file, so the code stays
+tidy without asking. It picks the tool by file type: ruff or black for Python, prettier for
+web files, gofmt, rustfmt and dart format. It prefers the project's own copy (`.venv`,
+`node_modules`) and never blocks an edit: a missing formatter or an error is ignored.
+To turn it off, delete the `hooks` block in `.claude/settings.json`.
+
+## Habits that make it work
+
+- Read each step's file before the next one. `scope.md` and `plan.md` are where changing your
+  mind is cheap.
+- One feature per cycle. For a one-line tweak, `/build` and `/review` are enough; anything
+  touching auth, payments or data gets every step.
+- When Claude makes a mistake, add one line to "Mistakes to avoid" in `CLAUDE.md`.
+- Run features in parallel sessions, each in its own git worktree (`claude -w`).
+- Schedule `/maintain` weekly if you like, e.g. `/schedule every Monday 9am: /maintain`.
+
+## What's in this repo
+
+```
+SKILL.md                 the /setup instructions
+template/                what /setup copies into a project
+  CLAUDE.md  TODOS.md
+  .claude/settings.json  .claude/hooks/format.py
+  .claude/skills/        scope plan build review qa security ship verify test-audit maintain looks
+  .claude/agents/        reviewer qa security test-audit looks
+```
+
+To customise, edit the files in `template/`. Agents use your session's model
+(`model: inherit`); set `model: sonnet` in `template/.claude/agents/*.md` to make the checks
+cheaper.
+
+## Troubleshooting
+
+- **`/setup` isn't in the `/` menu:** check the folder is `~/.claude/skills/setup` with
+  `SKILL.md` directly inside, then run `/reload-skills`.
+- **The new commands don't show after setup:** run `/reload-skills`.
+- **A step says a command doesn't exist:** run `/setup` again; it re-detects and fixes
+  `CLAUDE.md`.
+
+## Contributing
+
+Ideas and pull requests are welcome, especially stack detection for more languages and
+better templates. Keep the template short: everything in `CLAUDE.md` loads into every
+session.
+
+## License
+
+MIT
