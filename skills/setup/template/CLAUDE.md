@@ -31,6 +31,9 @@ Stages run one at a time, only when the user invokes them, and each writes
 `docs/sdlc/<stage>.md` and stops: `/scope` → `/plan` → `/build` → `/review` → `/qa` →
 `/security` → `/ship`. Gates: `/looks` (UI changed), `/test-audit` (monthly),
 `/maintain` (weekly). Run `/verify` before saying any work is done.
+Each step's instructions are in `.claude/skills/<step>/SKILL.md`. Without slash commands, the
+user asks by name ("run review") and you follow that file. Without subagents, do review, qa
+and security as a separate fresh pass that re-reads the code, and say it wasn't independent.
 
 ## Hard rules
 - Never commit secrets, credentials, tokens or `.env` files.

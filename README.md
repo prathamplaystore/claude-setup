@@ -1,13 +1,28 @@
 # claude-setup
 
-**One command that gets any project ready for [Claude Code](https://claude.com/claude-code).**
+**One command that gets any project ready for working with Claude:** in
+[Claude Code](https://claude.com/claude-code), claude.ai projects, the Agent SDK or another agent.
 Type `/setup` in a new or existing folder, approve once, and the project gets a filled-in
-`CLAUDE.md`, a step-by-step build workflow with independent reviewers, a format hook,
-pre-approved safe commands, a first commit, and a private GitHub backup.
+`CLAUDE.md` (plus an `AGENTS.md` for other tools), a step-by-step build workflow with
+independent reviewers, a format hook, pre-approved safe commands, a first commit, and a private
+GitHub backup.
 
 ```
 /setup  →  /scope  →  /plan  →  /build  →  /review  →  /qa  →  /security  →  /ship
 ```
+
+## Works in
+
+| Where | How to start | What's different |
+|---|---|---|
+| Claude Code: terminal, desktop app, IDE | `/setup` | Everything works. |
+| Claude Code cloud sessions and claude.ai projects | `/setup` (plugin on your account) | Works on the session's repo and branch; no new repo is made. |
+| Claude Agent SDK | ask "run setup" | Load skills with `settingSources: ["user", "project"]` and allow the `Skill` tool. |
+| Other agents (Cursor, Codex, Gemini CLI, Copilot...) | "follow `skills/setup/SKILL.md`" | They read `AGENTS.md`; steps run by name ("run review"); no format hook, so `/verify` formats. |
+| Plain chat, no file access | paste `SKILL.md` | Claude gives you the files to create. |
+
+Without slash commands, ask for a step by name. Without subagents, review, QA and security run
+as a fresh pass in the same session, and Claude says they weren't independent.
 
 ## Install
 
