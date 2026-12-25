@@ -86,11 +86,12 @@ To turn it off, delete the `hooks` block in `.claude/settings.json`.
 
 ## Habits that make it work
 
-- Read each step's file before the next one. `scope.md` and `plan.md` are where changing your
-  mind is cheap.
+- After `/scope`, `/plan` and `/build`, Claude stops, summarises the step's file and asks you to
+  read it. That's where changing your mind is cheap: say what to change, or type the next step.
 - One feature per cycle. For a one-line tweak, `/build` and `/review` are enough; anything
   touching auth, payments or data gets every step.
-- When Claude makes a mistake, add one line to "Mistakes to avoid" in `CLAUDE.md`.
+- When you correct Claude, it adds a line to "Mistakes to avoid" in `CLAUDE.md` by itself and
+  tells you, so the next session doesn't repeat it. `/ship` checks nothing was missed.
 - Run features in parallel sessions, each in its own git worktree (`claude -w`).
 - Schedule `/maintain` weekly if you like, e.g. `/schedule every Monday 9am: /maintain`.
 

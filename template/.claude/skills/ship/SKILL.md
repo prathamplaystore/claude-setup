@@ -19,5 +19,5 @@ After the user confirms:
 1. Commit the code together with `docs/sdlc/` (the worksheet ships with the work).
 2. Add an annotated tag `sdlc/<feature-slug>` (slug from scope.md).
 3. Push the branch and tag to `origin` if it exists. Never deploy unless the user asks.
-4. If Claude got anything wrong this cycle, add one line per lesson to "Mistakes to avoid"
-   in CLAUDE.md and include it in the commit.
+4. Before committing, check that every correction from this cycle is in "Mistakes to avoid"
+   in CLAUDE.md; add any that are missing, and include them in the commit.

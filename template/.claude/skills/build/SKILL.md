@@ -14,4 +14,5 @@ You are the implementing engineer. Read `docs/sdlc/plan.md` and follow it.
   `docs/sdlc/build-notes.md` and append it to `TODOS.md`.
 
 Write `docs/sdlc/build-notes.md` (7-line summary first: what changed, how it was verified).
-Then STOP. Next: `/review`.
+Then STOP and hand over: give the user a 3-5 line summary of `docs/sdlc/build-notes.md`, ask them
+to read it and say what to change, and tell them to type `/review` when they're happy.

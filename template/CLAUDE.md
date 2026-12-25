@@ -36,5 +36,6 @@ Stages run one at a time, only when the user invokes them, and each writes
 - If scope grows mid-stage, STOP and flag it.
 
 ## Mistakes to avoid
-Add one line here whenever Claude gets something wrong in this repo, so it doesn't repeat.
+Whenever the user corrects you, or you find you got something wrong, add one line here
+straight away (no need to ask) and tell the user you added it.
 - (none yet)

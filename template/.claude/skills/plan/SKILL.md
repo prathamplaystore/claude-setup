@@ -16,4 +16,6 @@ Write `docs/sdlc/plan.md`:
 - the test strategy, and how the result will be verified end to end
 - risks and open questions
 
-No implementation code; pseudocode only for genuinely tricky parts. Then STOP. Next: `/build`.
+No implementation code; pseudocode only for genuinely tricky parts. 
+Then STOP and hand over: give the user a 3-5 line summary of `docs/sdlc/plan.md`, ask them
+to read it and say what to change, and tell them to type `/build` when they're happy.
