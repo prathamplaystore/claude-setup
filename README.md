@@ -87,7 +87,8 @@ the folder is empty and you didn't say). Then, without stopping:
    it doesn't "fix" your code.
 8. **Commits** only its own files as `chore: project setup via /setup`, and backs up if you said yes.
 9. **Tells you** what it found and the exact next command with your idea filled in, e.g.
-   `/scope a habit tracker for two people`. If it made a new folder, the session moves there
+   `/scope a habit tracker for two people <add more>`, with a
+   nudge to add who it's for, must-haves, examples and limits. If it made a new folder, the session moves there
    (Claude desktop app) or carries on working in it by path, so you don't start over. `/setup help` explains every step any time.
 
 Everything lives inside the project, so the setup travels with the repo.

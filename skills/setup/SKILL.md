@@ -121,8 +121,11 @@ The first time you set up a project with a format hook, also explain it in two l
 
 Don't repeat that explanation when re-running /setup on a project that already has the hook.
 
-Then give the exact next command with their idea filled in, e.g. `/scope a habit tracker for
-two people` (for an existing project with no idea yet, `/scope <what you want to change>`):
+Then give the exact next command with their idea filled in and `<add more>` at the end, e.g.
+`/scope a habit tracker for two people <add more>`, and one line saying what helps to add: who
+it's for, what must be in the first version, examples or apps they like, limits (budget, time,
+platform). The more they write, the fewer questions /scope asks. (For an existing project with
+no idea yet: `/scope <what you want to change>`.)
 - **Same folder:** they type it here, in THIS session. Never tell them to open a new session
   for a folder this session is already in.
 - **A new folder was created in step 0:** keep the flow in this session. If the harness can
