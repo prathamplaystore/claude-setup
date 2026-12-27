@@ -28,8 +28,8 @@ Write `docs/sdlc/plan.md`:
   for each, the files it touches and the slices it depends on
 - the test strategy, and one end-to-end demo that proves it works
 - **one-way doors**: decisions that are costly to undo (data schema, public API, platform,
-  paid services, anything users' data depends on). List them for the user to confirm; decide
-  two-way doors yourself and move on
+  paid services, anything users' data depends on), each marked `Confirmed: no` until the
+  user says yes to it. Decide two-way doors yourself and move on
 - a **pre-mortem**: "It's three months on and this failed." The three likeliest reasons, and
   how the plan heads each off
 - risks and open questions
@@ -37,5 +37,6 @@ Write `docs/sdlc/plan.md`:
 No implementation code; pseudocode only for genuinely tricky parts. If the user named a
 second model ("challenge it with <model>"), ask it for its own pre-mortem (missing demo path,
 over-slicing, needless abstraction, unchecked assumptions) and apply what holds up.
-Then STOP and hand over: give the user a 3-5 line summary of `docs/sdlc/plan.md`, ask them
-to read it and say what to change, and tell them to type `/build` when they're happy.
+Commit only that file as `docs: plan <slug>` (push too if there's an `origin`), so the backup
+has it. Then STOP and hand over: give the user a 3-5 line summary of `docs/sdlc/plan.md`, list the
+one-way doors as numbered yes/no questions, ask them to read it and say what to change, and tell them to type `/build` when they're happy.

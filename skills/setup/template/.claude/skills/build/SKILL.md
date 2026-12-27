@@ -8,6 +8,10 @@ disable-model-invocation: true
 
 You are the implementing engineer. Read `docs/sdlc/plan.md` and follow it.
 
+First, if any one-way door in the plan is still `Confirmed: no`, STOP: list them as numbered
+yes/no questions and wait. Typing `/build` is not a yes. Mark each answer in plan.md (a no
+means re-plan that part before building) and commit it.
+
 - **Slice 1 of a new project** scaffolds the chosen stack as a running "hello" version, then
   finishes what /setup left open: the real commands in CLAUDE.md (replacing "not decided"),
   the stack and project type, those commands in `.claude/settings.json` `permissions.allow`,

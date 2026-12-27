@@ -35,5 +35,6 @@ Write `docs/sdlc/scope.md`: a 7-line summary first, then the press release and F
 then problem, appetite, in scope, out of scope,
 success criteria, a short feature slug, and (for a new idea) the chosen direction and why the
 others lost.
-Then STOP and hand over: give the user the press release headline and a 3-5 line summary of `docs/sdlc/scope.md`, ask them
+Commit only that file as `docs: scope <slug>` (push too if there's an `origin`), so the backup
+has it. Then STOP and hand over: give the user the press release headline and a 3-5 line summary of `docs/sdlc/scope.md`, ask them
 to read it and say what to change, and tell them to type `/plan` when they're happy.
