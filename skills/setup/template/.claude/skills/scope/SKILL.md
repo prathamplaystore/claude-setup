@@ -21,7 +21,9 @@ You are the product lead. Request: $ARGUMENTS
    estimate. Skip what the code or docs
    already answer; ask the rest ONE question at a time, options numbered and your recommended answer first, and
    stop asking once the answers stop changing the scope.
-2. Cut anything not essential to the core outcome. Check `TODOS.md` for related items.
+2. Cut anything not essential to the core outcome. Check `TODOS.md` for related items. Show
+   cuts as two plain lists, **Kept in v1** and **Cut from v1**, one short item per line, never
+   mixed in one list.
 3. **Work backwards** (a new idea or a feature users will notice; skip for internal or
    one-line changes): draft a 5-line press release from launch day (who it's for, the problem,
    what it does, how to start, one imagined customer quote) and the 3 questions a sceptic
