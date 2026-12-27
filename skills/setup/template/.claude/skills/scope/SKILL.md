@@ -19,7 +19,7 @@ You are the product lead. Request: $ARGUMENTS
    what we are explicitly NOT doing, how we'll know it worked, and the **appetite**: how much
    time it's worth (an afternoon, a few days, a week or two), a budget to cut scope to, not an
    estimate. Skip what the code or docs
-   already answer; ask the rest ONE question at a time, your recommended answer first, and
+   already answer; ask the rest ONE question at a time, options numbered and your recommended answer first, and
    stop asking once the answers stop changing the scope.
 2. Cut anything not essential to the core outcome. Check `TODOS.md` for related items.
 3. **Work backwards** (a new idea or a feature users will notice; skip for internal or

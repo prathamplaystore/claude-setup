@@ -34,7 +34,8 @@ Read the user's own global rules if they exist, whatever harness this is: `~/.cl
 `~/.codex/AGENTS.md`, `~/.gemini/GEMINI.md`. They may set a git identity, a backup policy or
 other defaults; follow them over this file's defaults.
 
-Then ask what you still need in ONE message, and don't ask again:
+Then ask what you still need in ONE message, and don't ask again. Number the questions and
+letter their options (1a, 1b...) so one short reply answers all of them:
 - **New folder?** If this folder holds several separate projects (subfolders with their own
   `.git` or manifest) and the hint describes something new: "Create a new folder `<slug>` for
   it here?" On yes, work in that folder from now on.

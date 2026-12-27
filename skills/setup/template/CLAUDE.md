@@ -25,6 +25,8 @@ If a command here fails as "not found", find the real one, fix this file, and re
   No comments narrating the change, dead compat code, speculative wrappers, or silent
   fallbacks that swallow errors.
 - Check non-trivial maths or edge-case logic by running it, not in your head.
+- When offering choices, number them (1, 2, 3), recommendation first, so the user can answer
+  with a number; letter the options of a second question (a, b, c) so both fit in one reply.
 - Docs in `docs/` open with a 7-line summary, so `head -7` tells a reader if it's the right doc.
 - Open work lives in `TODOS.md`, each line starting **You:** or **Claude:**. Out-of-scope finds
   go there too; don't start them unasked. When a turn ends with work open, finish with a short

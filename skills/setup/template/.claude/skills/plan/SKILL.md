@@ -19,7 +19,7 @@ The plan must fit the appetite in scope.md: if it doesn't, cut scope (say what g
 than stretch the time.
 
 Write `docs/sdlc/plan.md`:
-- for a big architecture or UI choice, 2-3 genuinely different options and the one you pick
+- for a big architecture or UI choice, 2-3 genuinely different options, numbered, and the one you pick
 - the approach: components, data flow, interfaces; facts you checked cite `path:line`,
   assumptions are labelled as such
 - every file to create or change, with a one-line reason
