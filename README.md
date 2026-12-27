@@ -1,7 +1,8 @@
 # claude-setup
 
-**One command that gets any project ready for working with Claude:** in
-[Claude Code](https://claude.com/claude-code), claude.ai projects, the Agent SDK or another agent.
+**One command that gets any project ready for AI coding agents:**
+[Claude Code](https://claude.com/claude-code), Codex, Antigravity, claude.ai projects, the Agent SDK
+or another agent.
 Type `/setup` in a new or existing folder, approve once, and the project gets a filled-in
 `CLAUDE.md` (plus an `AGENTS.md` for other tools), a step-by-step build workflow with
 independent reviewers, a format hook, pre-approved safe commands, a first commit, and (if you say

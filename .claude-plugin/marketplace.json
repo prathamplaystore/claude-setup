@@ -8,7 +8,7 @@
     {
       "name": "project-setup",
       "source": "./",
-      "description": "One /setup command that gets any project ready for Claude Code."
+      "description": "One /setup command that gets any project ready for AI coding agents."
     }
   ]
 }

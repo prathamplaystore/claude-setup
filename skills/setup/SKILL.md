@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Set up a project for working with Claude in one go — detect or scaffold the stack, fill CLAUDE.md and AGENTS.md, add the staged workflow (/scope → /ship), shared permissions, a format hook, /verify, and a private GitHub backup. Use only when the user runs /setup or asks to set up this project or folder for Claude.
+description: Set up a project for AI coding agents (Claude Code, Codex, Antigravity and others) in one go — detect or scaffold the stack, fill CLAUDE.md and AGENTS.md, add the staged workflow (/scope → /ship) with parallel review agents, a format hook, /verify, and an optional private GitHub backup. Use only when the user runs /setup or asks to set up this project or folder for AI coding.
 argument-hint: [what you're building, for an empty folder]
 ---
 
