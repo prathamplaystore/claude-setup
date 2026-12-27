@@ -125,10 +125,12 @@ Then give the exact next command with their idea filled in, e.g. `/scope a habit
 two people` (for an existing project with no idea yet, `/scope <what you want to change>`):
 - **Same folder:** they type it here, in THIS session. Never tell them to open a new session
   for a folder this session is already in.
-- **A new folder was created in step 0:** this session can't see its steps or CLAUDE.md, so
-  they continue in a session opened on that folder: in the Claude desktop app, start a new
-  session and choose `<folder>`; in a terminal, `cd <folder>` and start the agent again
-  (`claude`, `codex`, `agy`). Give the full path.
+- **A new folder was created in step 0:** keep the flow in this session. If the harness can
+  move the session to another folder (the Claude desktop app can), move it to `<folder>` now
+  and tell them to type the command once the move lands. Otherwise say they can carry on here
+  ("run scope: <idea>"): you'll work in `<folder>` by its full path, read its CLAUDE.md and
+  follow `<folder>/.claude/skills/<name>/SKILL.md` (the format hook won't run until a session
+  is opened there). Mention, as the alternative, opening a session on that folder.
 - **Elsewhere** (a cloud copy, another thread): say which folder and session to continue in.
 If the new commands don't show in the `/` menu yet, or this harness has no slash commands,
 say the user can just ask by name ("run scope: <idea>") and
