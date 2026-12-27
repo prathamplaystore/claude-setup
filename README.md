@@ -131,9 +131,10 @@ already do it), a sharper angle, hard limits like app-store review or API prices
 out who it's for, the **appetite** (how much time this is worth: an afternoon, a few days, a
 week or two; a budget, not an estimate), the problem in one sentence, the smallest version worth shipping, what's
 explicitly out, and how you'll know it worked. It skips what the code already answers and asks
-the rest one question at a time, with its recommended answer first. For a new idea or a feature users will notice it then **works backwards**: a 5-line launch-day
-press release and three FAQ answers a sceptic would ask. If that can't be written convincingly,
-that's a reason to hold. Ends with BUILD or HOLD.
+the rest one question at a time, with its recommended answer first. For a new idea or a feature users will notice it then **works backwards**: it shows you a
+5-line launch-day press release and the three questions a sceptic would ask, and asks you the
+ones only you can answer (why you'd pick this over what exists, what you'd give up). If the
+press release can't be made convincing, that's a reason to hold. Ends with BUILD or HOLD.
 *Example:* `/scope let users export their habits` → a CSV export of the current month, no
 date picker yet, done when the file opens in Excel with the right rows.
 

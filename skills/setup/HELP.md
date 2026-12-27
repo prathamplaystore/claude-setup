@@ -5,7 +5,7 @@ so you can read it and say what to change.
 
 | Step | What it does | You get |
 |---|---|---|
-| `/scope <idea>` | For a new idea, first offers 2-3 different directions (app, web, bot...) with trade-offs and things you didn't think of; then asks only what's still open, one question at a time, sets an appetite (how much time it's worth), writes a launch-day press release and FAQ for anything users will see, decides build or hold | direction, press release, appetite, in/out of scope, how we'll know it worked |
+| `/scope <idea>` | For a new idea, first offers 2-3 different directions (app, web, bot...) with trade-offs and things you didn't think of; then asks only what's still open, one question at a time, sets an appetite (how much time it's worth), shows you a launch-day press release and asks you the sceptic's FAQ questions for anything users will see, decides build or hold | direction, press release, appetite, in/out of scope, how we'll know it worked |
 | `/plan` | Designs it without writing code: picks the stack for a new project, fits the appetite by cutting scope, options for big choices, every file to touch, hard-to-undo decisions for you to confirm, a pre-mortem, slices with pass/fail checks, an end-to-end demo | `plan.md` |
 | `/build` | Builds the plan with tests until `/verify` passes; a new project's first slice scaffolds the stack and fills in the real commands; slices that touch separate files run as parallel agents | working code, `build-notes.md` |
 | `/check` | Runs `/review`, `/qa` and `/security` at the same time as three independent agents, then gives one READY / NOT READY | all three reports |

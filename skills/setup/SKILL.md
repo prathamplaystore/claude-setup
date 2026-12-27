@@ -129,8 +129,10 @@ no idea yet: `/scope <what you want to change>`.)
 - **Same folder:** they type it here, in THIS session. Never tell them to open a new session
   for a folder this session is already in.
 - **A new folder was created in step 0:** keep the flow in this session. If the harness can
-  move the session to another folder (the Claude desktop app can), move it to `<folder>` now
-  and tell them to type the command once the move lands. Otherwise say they can carry on here
+  move the session to another folder (the Claude desktop app can), move it to `<folder>` now.
+  The new folder's `/` commands only appear after the session reloads, so tell them to type
+  "run scope: <idea> <add more>" here (you'll follow the folder's scope file), or `/scope`
+  once it shows in the menu. Otherwise say they can carry on here
   ("run scope: <idea>"): you'll work in `<folder>` by its full path, read its CLAUDE.md and
   follow `<folder>/.claude/skills/<name>/SKILL.md` (the format hook won't run until a session
   is opened there). Mention, as the alternative, opening a session on that folder.
