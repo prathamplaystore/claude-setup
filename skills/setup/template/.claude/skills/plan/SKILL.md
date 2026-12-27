@@ -10,12 +10,17 @@ You are the architect. Read `docs/sdlc/scope.md` first, then explore the code re
 (plan mode is ideal for this stage).
 
 Write `docs/sdlc/plan.md`:
-- the approach: components, data flow, interfaces
+- for a big architecture or UI choice, 2-3 genuinely different options and the one you pick
+- the approach: components, data flow, interfaces; facts you checked cite `path:line`,
+  assumptions are labelled as such
 - every file to create or change, with a one-line reason
 - edge cases and failure modes, and how each is handled
-- the test strategy, and how the result will be verified end to end
+- slices that each end in something observable, with 3-6 pass/fail checks each, in order
+- the test strategy, and one end-to-end demo that proves it works
 - risks and open questions
 
-No implementation code; pseudocode only for genuinely tricky parts. 
+No implementation code; pseudocode only for genuinely tricky parts. If the user named a
+second model ("challenge it with <model>"), ask it for a pre-mortem (missing demo path,
+over-slicing, needless abstraction, unchecked assumptions) and apply what holds up.
 Then STOP and hand over: give the user a 3-5 line summary of `docs/sdlc/plan.md`, ask them
 to read it and say what to change, and tell them to type `/build` when they're happy.

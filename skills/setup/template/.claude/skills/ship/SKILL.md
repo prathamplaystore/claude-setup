@@ -12,8 +12,9 @@ You are the release engineer. Check, and STOP at the first failure:
 - `docs/sdlc/qa.md`: no open Blocker or Major failures.
 - `docs/sdlc/security.md`: no open Critical or High findings.
 
-Write `docs/sdlc/ship.md`: summary of the change, test status, migration and rollback
-notes if any, and a conventional commit title and body. Present it and WAIT.
+Write `docs/sdlc/ship.md`: summary of the change, test status (only checks you actually ran),
+migration and rollback notes if any, and a conventional commit title and body. If the repo
+keeps a CHANGELOG.md and users will notice the change, add an entry. Present it and WAIT.
 
 After the user confirms:
 1. Commit the code together with `docs/sdlc/` (the worksheet ships with the work).

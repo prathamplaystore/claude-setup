@@ -18,7 +18,8 @@ GitHub backup.
 | Claude Code: terminal, desktop app, IDE | `/setup` | Everything works. |
 | Claude Code cloud sessions and claude.ai projects | `/setup` (plugin on your account) | Works on the session's repo and branch; no new repo is made. |
 | Claude Agent SDK | ask "run setup" | Load skills with `settingSources: ["user", "project"]` and allow the `Skill` tool. |
-| Other agents (Cursor, Codex, Gemini CLI, Copilot...) | "follow `skills/setup/SKILL.md`" | They read `AGENTS.md`; steps run by name ("run review"); no format hook, so `/verify` formats. |
+| Codex (CLI, IDE, app) | `$setup` | Reads `AGENTS.md`; can copy the steps to `.agents/skills/` so `$scope`, `$plan`... work; no format hook, so `/verify` formats. |
+| Other agents (Cursor, Gemini CLI, Copilot...) | "follow `skills/setup/SKILL.md`" | They read `AGENTS.md`; steps run by name ("run review"); no format hook, so `/verify` formats. |
 | Plain chat, no file access | paste `SKILL.md` | Claude gives you the files to create. |
 
 Without slash commands, ask for a step by name. Without subagents, review, QA and security run
@@ -34,6 +35,9 @@ as a fresh pass in the same session, and Claude says they weren't independent.
 
 **claude.ai and cloud projects:** add the plugin to your account at
 claude.ai/customize/plugins, so cloud sessions can use it too.
+
+**Codex:** copy `skills/setup` to `~/.agents/skills/setup` (Windows:
+`%USERPROFILE%\.agents\skills\setup`), then type `$setup` in a project.
 
 **Manual alternative:** copy `skills/setup` from this repo to your personal skills folder
 (`~/.claude/skills/setup` on macOS/Linux, `%USERPROFILE%\.claude\skills\setup` on Windows).
@@ -84,13 +88,13 @@ it. Steps only run when you type them, so they cost nothing in context until the
 | `/security` | OWASP / STRIDE audit of the change |
 | `/ship` | Checks every gate, then commits, tags and pushes once you confirm |
 | `/verify` | Lint, types, tests and build, any time |
-| `/test-audit` | Finds tests that pass without proving anything (monthly) |
-| `/maintain` | One small clean-up: dead code, flaky tests, docs drift, CI speed, bundle size, fuzzing |
+| `/audit <target>` | One clean-up on its own branch, never merged: `slop` (dead code, duplicates, silent fallbacks), `tests` (tests that prove nothing, flaky, slow), `agent-docs` (stale or bloated CLAUDE.md/AGENTS.md), `perf`, `deps`, `fuzz`. Add "report only" to change nothing |
 | `/looks` | Pixel-compares the UI against baseline screenshots (when the UI changed) |
 
 `/review`, `/qa` and `/security` run as separate agents that read the plan and the diff from
 disk, not the chat that wrote the code, so they can't rubber-stamp it. If one says
-**NOT READY**, go back to `/build`, then re-run that check.
+**NOT READY**, go back to `/build`, then re-run that check. Want a second opinion from another
+model? Say so: "review with sonnet", or "also ask codex" if you have it.
 
 ## The format hook
 
@@ -112,7 +116,7 @@ To turn it off, delete the `hooks` block in `.claude/settings.json`.
   asks you. Only rules you confirm go into `CLAUDE.md`, so one-off denials don't bloat it.
   `/ship` asks about any still waiting.
 - Run features in parallel sessions, each in its own git worktree (`claude -w`).
-- Schedule `/maintain` weekly if you like, e.g. `/schedule every Monday 9am: /maintain`.
+- Schedule clean-ups if you like, e.g. `/schedule every Monday 9am: /audit slop`.
 
 ## What's in this repo
 
@@ -120,9 +124,9 @@ To turn it off, delete the `hooks` block in `.claude/settings.json`.
 .claude-plugin/          plugin and marketplace manifests (plugin name: project-setup)
 skills/setup/SKILL.md    the /setup instructions
 skills/setup/template/   what /setup copies into a project
-  CLAUDE.md  TODOS.md
+  CLAUDE.md  AGENTS.md  TODOS.md
   .claude/settings.json  .claude/hooks/format.py
-  .claude/skills/        scope plan build review qa security ship verify test-audit maintain looks
+  .claude/skills/        scope plan build review qa security ship verify audit looks
   .claude/agents/        reviewer qa security test-audit looks
 ```
 
@@ -144,6 +148,12 @@ cheaper.
 Ideas and pull requests are welcome, especially stack detection for more languages and
 better templates. Keep the template short: everything in `CLAUDE.md` loads into every
 session.
+
+## Thanks
+
+Several ideas (the `/audit` targets, one-question-at-a-time scoping, plan slices with pass/fail
+checks, second-model reviews, Codex `agents/openai.yaml`) come from Shantanu Goel's
+[skills](https://github.com/shantanugoel/skills).
 
 ## License
 

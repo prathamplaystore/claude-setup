@@ -2,4 +2,5 @@
 
 This project's instructions for AI coding agents are in [CLAUDE.md](CLAUDE.md): read it first
 and follow it. Workflow steps live in `.claude/skills/<step>/SKILL.md`; if your tool has no
-slash commands, the user can ask for a step by name and you follow that file.
+slash commands, the user can ask for a step by name and you follow that file. In Codex they may
+also be copied to `.agents/skills/` and run as `$scope`, `$plan` and so on.

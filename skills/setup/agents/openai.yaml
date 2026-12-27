@@ -1,0 +1,5 @@
+interface:
+  display_name: "setup"
+  short_description: "Get a project ready for AI coding: AGENTS.md/CLAUDE.md, staged workflow, checks, backup"
+policy:
+  allow_implicit_invocation: false

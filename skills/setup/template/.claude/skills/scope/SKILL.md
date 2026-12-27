@@ -9,9 +9,10 @@ disable-model-invocation: true
 
 You are the product lead. Request: $ARGUMENTS
 
-1. Answer, or ask the user (two or three sharp questions at most):
-   who is it for, what problem in one sentence, the smallest version worth shipping,
-   what we are explicitly NOT doing, and how we'll know it worked.
+1. Work out who it is for, the problem in one sentence, the smallest version worth shipping,
+   what we are explicitly NOT doing, and how we'll know it worked. Skip what the code or docs
+   already answer; ask the rest ONE question at a time, your recommended answer first, and
+   stop asking once the answers stop changing the scope.
 2. Cut anything not essential to the core outcome. Check `TODOS.md` for related items.
 3. Decide BUILD or HOLD (with the reason).
 

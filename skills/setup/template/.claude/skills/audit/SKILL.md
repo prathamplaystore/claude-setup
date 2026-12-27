@@ -1,0 +1,32 @@
+---
+name: audit
+description: Clean-up audit, one target per run, on its own branch, never merged. Targets slop, tests, agent-docs, perf, deps, fuzz. Add "report only" to change nothing.
+argument-hint: <slop | tests | agent-docs | perf | deps | fuzz> [report only]
+disable-model-invocation: true
+---
+
+# Audit
+
+Target and options: $ARGUMENTS. With no target, pick the one `docs/sdlc/audits.md` shows has
+gone longest without a run (slop weekly, tests monthly is a good rhythm).
+
+| Target | Hunt for | Done when |
+|---|---|---|
+| slop | Dead code, unused exports/flags/deps (knip, vulture, `go vet`...), duplicated or reinvented helpers, single-use wrappers, names with ticket/PR numbers, comments narrating the diff, dead compat shims, fully rolled-out flags, errors swallowed by silent fallbacks. Delete or simplify; behaviour stays the same | `/verify` passes |
+| tests | Tests that pass without proving anything (use the `test-audit` agent if you can start one), flaky tests (run the suite 5 times; fix the cause, never add retries or sleeps), slow or redundant tests and CI steps | suite green 5 times in a row, timings measured |
+| agent-docs | CLAUDE.md, AGENTS.md, skills and agents: wrong, outdated, contradictory or bloated rules; commands that don't run. Fix or delete | every documented command runs |
+| perf | The slowest CI/build step or the biggest avoidable bundle chunk: cache, parallelise, lazy-load or drop it | measured before/after |
+| deps | Patch and minor updates; read changelogs for anything risky | `/verify` passes |
+| fuzz | Generated, malformed and huge inputs at the entry points; each crash becomes a failing test, then a fix | every crash has a test |
+
+Rules:
+- Every finding needs evidence: `path:line`, a timing, or a command's output. No guesses.
+- **Report only:** write the findings, ranked, to `docs/sdlc/audits.md` and stop. Change nothing.
+- Otherwise work on a new branch `audit/<target>-<date>` (a separate worktree if you can make
+  one). One logical change per commit, `/verify` after each. Never change product behaviour
+  and never weaken a real test to go faster. Bigger finds go to `TODOS.md`.
+- Numbers in the summary come from commands you ran (lines removed, seconds saved), never
+  estimates. Append one line to `docs/sdlc/audits.md`: date, target, what changed, effect.
+- Push the branch and open a PR if this is a GitHub repo. Never merge it.
+
+To run it on a schedule: `/schedule every Monday 9am: /audit slop`.
