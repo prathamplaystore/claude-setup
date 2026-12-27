@@ -62,14 +62,18 @@ Claude asks to write into the project's `.claude/` folder once; approve it.
 
 ## What `/setup` does
 
-It asks at most two things, in one message at the start: whether to back up to a private
-GitHub repo (skipped if your own rules already say), and, for an empty folder, what you're
-building. Then, without stopping:
+It first reads your own global rules if you have any (`~/.claude/CLAUDE.md`, Codex's
+`AGENTS.md`, Antigravity's `GEMINI.md`), for your git identity and backup choice. Then it asks
+whatever is still open, in one message: whether to back up to a private GitHub repo, whether to
+make a new folder (if you ran it in a folder full of projects), and what you're building (if
+the folder is empty and you didn't say). Then, without stopping:
 
-1. **Detects the stack**: language, package manager, frameworks and the real commands for
-   install, dev, lint, format, type-check, test and build. An empty folder gets a small working
-   project in a sensible stack instead (Vite + React for web, FastAPI or Express for APIs...).
-2. **Sets up git**: `git init` if needed and a `.gitignore` that keeps out dependencies, build
+1. **Detects the stack** of an existing project: language, package manager, frameworks and the
+   real commands for install, dev, lint, format, type-check, test and build. In an empty folder
+   it **doesn't pick a stack or write code**: whether your idea should be a web app, an iPhone
+   app or a bot is for `/scope` to explore and `/plan` to decide.
+2. **Sets up git** with your identity (from your rules, or what's configured; it tells you which
+   email the commit carries): `git init` if needed and a `.gitignore` that keeps out dependencies, build
    output, `.env` files (but not `.env.example`), keys, credential files and QA screenshots.
 3. **Copies the workflow** into the project without overwriting anything you already have:
    `CLAUDE.md`, `AGENTS.md` (for other tools), `TODOS.md`, and the steps and agents in `.claude/`.
@@ -77,11 +81,14 @@ building. Then, without stopping:
    empty "Mistakes to avoid" list that grows only with rules you approve.
 5. **Pre-approves safe commands** in `.claude/settings.json`: your lint, test and build commands
    and read-only git. Deploys, migrations and anything destructive are never pre-approved.
-6. **Adds a format hook** (below) and checks Python runs on your machine.
-7. **Runs install and every check**. A broken check in existing code goes to `TODOS.md`; it
-   doesn't "fix" your code.
+6. **Adds a format hook** (below), keeps your formatter off the workflow files, and checks
+   Python runs on your machine.
+7. **Runs install and every check** in an existing project. A broken check goes to `TODOS.md`;
+   it doesn't "fix" your code.
 8. **Commits** only its own files as `chore: project setup via /setup`, and backs up if you said yes.
-9. **Tells you** what it found and the steps to use next. `/setup help` repeats that any time.
+9. **Tells you** what it found and the exact next command with your idea filled in, e.g.
+   `/scope a habit tracker for two people`. If it made a new folder, it tells you to open a
+   session there, since this one can't see it. `/setup help` explains every step any time.
 
 Everything lives inside the project, so the setup travels with the repo.
 
@@ -97,21 +104,29 @@ any time: /verify · when the UI changed: /looks · clean-ups: /audit <target>
 ```
 
 ### `/scope <idea>`: decide what to build
-Works out who it's for, the problem in one sentence, the smallest version worth shipping, what's
+For a new idea it first lays out 2-3 genuinely different directions (say a native iPhone app,
+a web app on the home screen, or a chat bot), each with who it suits, effort, running cost and
+biggest risk, recommends one, and adds what you didn't ask: existing tools or APIs that help (or
+already do it), a sharper angle, hard limits like app-store review or API prices. Then it works
+out who it's for, the problem in one sentence, the smallest version worth shipping, what's
 explicitly out, and how you'll know it worked. It skips what the code already answers and asks
 the rest one question at a time, with its recommended answer first. Ends with BUILD or HOLD.
 *Example:* `/scope let users export their habits` → a CSV export of the current month, no
 date picker yet, done when the file opens in Excel with the right rows.
 
 ### `/plan`: design it, no code
-Reads the code (citing `path:line` for every fact), gives 2-3 real options for any big choice,
+For a new project it first picks the stack for the chosen direction (options, a boring default
+unless there's a reason, and why), and makes slice 1 "scaffold it and get every check passing".
+Then it reads the code (citing `path:line` for every fact), gives 2-3 real options for any big choice,
 lists every file to touch and why, edge cases and how each is handled, and splits the work into
 slices. Each slice ends in something you can see, has 3-6 pass/fail checks, and names its files
 and what it depends on. Ends with one end-to-end demo. Say "challenge it with <model>" for a
 second model's pre-mortem.
 
 ### `/build`: implement it
-Follows the plan, touching only the files it lists, writing tests that check real outcomes, and
+A new project's first slice scaffolds the chosen stack and fills in what `/setup` left open:
+the real commands in CLAUDE.md, the pre-approved commands and the formatter settings. After that
+it follows the plan, touching only the files it lists, writing tests that check real outcomes, and
 keeps going until `/verify` passes. Slices that touch different files and don't depend on each
 other run **as parallel agents, each in its own git worktree**, then get merged and verified
 together. Anything outside the plan goes to `TODOS.md` instead of being done.

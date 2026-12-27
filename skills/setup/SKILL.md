@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Set up a project for AI coding agents (Claude Code, Codex, Antigravity and others) in one go — detect or scaffold the stack, fill CLAUDE.md and AGENTS.md, add the staged workflow (/scope → /ship) with parallel review agents, a format hook, /verify, and an optional private GitHub backup. Use only when the user runs /setup or asks to set up this project or folder for AI coding.
+description: Set up a project for AI coding agents (Claude Code, Codex, Antigravity and others) in one go — detect the stack (or leave a new idea's stack to /plan), fill CLAUDE.md and AGENTS.md, add the staged workflow (/scope → /ship) with parallel review agents, a format hook, /verify, and an optional private GitHub backup. Use only when the user runs /setup or asks to set up this project or folder for AI coding.
 argument-hint: [what you're building, for an empty folder]
 ---
 
@@ -28,35 +28,42 @@ Agent SDK and other agents all differ. Use what this session has and say what it
   to `.agents/skills/` (never overwrite a skill already there) so the steps work, and say the
   formatter runs during `/verify`.
 
-## 0. Ask first, in one message
+## 0. Read the user's rules, then ask once
 
-Before changing anything, ask what you need in ONE message, then don't ask again:
+Read the user's own global rules if they exist, whatever harness this is: `~/.claude/CLAUDE.md`,
+`~/.codex/AGENTS.md`, `~/.gemini/GEMINI.md`. They may set a git identity, a backup policy or
+other defaults; follow them over this file's defaults.
+
+Then ask what you still need in ONE message, and don't ask again:
+- **New folder?** If this folder holds several separate projects (subfolders with their own
+  `.git` or manifest) and the hint describes something new: "Create a new folder `<slug>` for
+  it here?" On yes, work in that folder from now on.
 - **Backup** (only if `gh` is logged in and there's no `origin`): "Back this up to a PRIVATE
-  GitHub repo, `<gh user>/<folder-name>`? (yes/no)". Skip the question if the user's own
-  instructions (their CLAUDE.md, AGENTS.md or this request) already say to back up, or not to.
-- **Empty folder only**: "What are you building? One sentence is enough." (skip if the hint says).
-With no one to answer (a headless or scheduled run), don't back up.
+  GitHub repo, `<gh user>/<folder-name>`? (yes/no)". Skip it if the user's rules or this request
+  already say.
+- **Empty folder with no hint:** "What are you building? One sentence is enough."
+With no one to answer (a headless or scheduled run), don't back up and don't create folders.
 
-## 1. Detect or scaffold
+## 1. Detect, never pick
 
-Look at the folder, ignoring `.claude/`, `CLAUDE.md`, `AGENTS.md`, `TODOS.md`, `docs/` and
-`.git/`.
+Look at the folder, ignoring `.claude/`, `.agents/`, `CLAUDE.md`, `AGENTS.md`, `TODOS.md`,
+`docs/` and `.git/`.
 
 - **Existing project** (a manifest or source code): detect the language, package manager
   (from the lockfile), frameworks, and the REAL commands for install, dev, lint, format,
   type-check, test and build. Don't invent scripts. If there's no test or lint setup, say
-  so in CLAUDE.md ("none yet — /plan should propose one").
-- **Empty folder**: use the answer from step 0. Pick the stack yourself, no menu:
-  web app → Vite + React + TypeScript, Vitest (exclude `tests/e2e/` and `tests/looks/`, which
-  are Playwright's), ESLint + Prettier, Playwright;
-  API → TypeScript + Express (FastAPI if they mention Python);
-  CLI → one Node or Python package with tests. Scaffold a running "hello" version.
-
-Classify the project: web app, API/service, CLI/library, or script.
+  so in CLAUDE.md ("none yet — /plan should propose one"). Classify it: web app, mobile app,
+  API/service, CLI/library, or script.
+- **Empty folder**: don't choose a stack or write code. The idea goes to `/scope`, which looks
+  at genuinely different directions first; `/plan` picks the stack and `/build`'s first slice
+  scaffolds it. In CLAUDE.md, write the idea as the description, "Stack: not decided yet
+  (/plan chooses it)" and "Commands: set by /build's first slice".
 
 ## 2. Install the workflow
 
-1. **Git**: `git init` if needed. `.gitignore` must cover dependencies, build output, `.env*`
+1. **Git**: `git init` if needed. If the user's rules name a git identity, set it for this repo
+   (`git config user.name` / `user.email`); otherwise use what's configured, and say which email
+   the commit will carry. `.gitignore` must cover dependencies, build output, `.env*`
    (but keep `!.env.example`), keys (`*.pem`, `*.p12`, `*.pfx`, `*.key`, `id_rsa*`),
    `*credentials*.json`, `.claude/settings.local.json` and `docs/sdlc/screens/`. Anchor build-output rules to
    the root (`/build/`, `/dist/`) so they don't hide `.claude/skills/build/`. If a PARENT folder is a git
@@ -75,10 +82,14 @@ Classify the project: web app, API/service, CLI/library, or script.
    Mistakes to avoid sections. No `<TODO>` may remain.
 4. **Fill `.claude/settings.json`**: add the detected lint, format, type-check, test and
    build commands to `permissions.allow`. Never pre-allow deploys, migrations, publishing
-   or anything destructive. If the project has no formatter, set one up with the stack's
-   usual tool (ruff, prettier, gofmt...) or remove the `hooks` block. The hook command says
+   or anything destructive. If the project has a formatter, add `.claude/`, `.agents/`,
+   `CLAUDE.md`, `AGENTS.md`, `TODOS.md` and `docs/` to its ignore file (e.g. `.prettierignore`)
+   so it never rewrites the workflow files. An existing project with no formatter: set one up
+   with the stack's usual tool (ruff, prettier, gofmt...) or remove the `hooks` block. The hook
+   stays in a new idea's folder (it does nothing until there's code). The hook command says
    `python`; if that doesn't run here, use the first of `python3`, `py -3` that does.
-5. Create `docs/sdlc/` with a `.gitkeep`. Run install, then the checks from CLAUDE.md. If a
+5. Create `docs/sdlc/` with a `.gitkeep`. In an existing project, run install, then the checks
+   from CLAUDE.md (a new idea has nothing to check yet). If a
    command is wrong, fix CLAUDE.md, never the definition of success. If an existing project's
    check fails because its code is broken, don't fix the code: add it to `TODOS.md` and say so.
 6. **Commit** as `chore: project setup via /setup`, staging only the files setup created or
@@ -88,7 +99,8 @@ Classify the project: web app, API/service, CLI/library, or script.
 
 ## 3. Tell the user
 
-Keep it short: what was detected or scaffolded, anything odd, and the backup URL. Then:
+Keep it short: what was detected (or that the stack waits for /plan), anything odd, which email
+the commit used, and the backup URL. Then:
 
 ```
 /scope <idea>   sharpen the idea and define "done"     → docs/sdlc/scope.md
@@ -108,9 +120,16 @@ The first time you set up a project with a format hook, also explain it in two l
 > turn it off by deleting the `hooks` block in `.claude/settings.json`.
 
 Don't repeat that explanation when re-running /setup on a project that already has the hook.
-The next step happens in THIS session: tell the user to type `/scope <idea>` here. Never tell
-them to open a new session or window for a folder this session is already in. If the work ran
-somewhere else (a cloud copy, another thread), say which folder and session to continue in.
+
+Then give the exact next command with their idea filled in, e.g. `/scope a habit tracker for
+two people` (for an existing project with no idea yet, `/scope <what you want to change>`):
+- **Same folder:** they type it here, in THIS session. Never tell them to open a new session
+  for a folder this session is already in.
+- **A new folder was created in step 0:** this session can't see its steps or CLAUDE.md, so
+  they continue in a session opened on that folder: in the Claude desktop app, start a new
+  session and choose `<folder>`; in a terminal, `cd <folder>` and start the agent again
+  (`claude`, `codex`, `agy`). Give the full path.
+- **Elsewhere** (a cloud copy, another thread): say which folder and session to continue in.
 If the new commands don't show in the `/` menu yet, or this harness has no slash commands,
 say the user can just ask by name ("run scope: <idea>") and
 you'll follow `.claude/skills/<name>/SKILL.md`. If this harness doesn't run Claude Code hooks,

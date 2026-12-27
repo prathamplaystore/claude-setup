@@ -9,6 +9,12 @@ disable-model-invocation: true
 
 You are the product lead. Request: $ARGUMENTS
 
+0. **New idea** (no code yet, or the user is open to a different shape): first lay out 2-3
+   genuinely different directions, e.g. a native iPhone app, a web app added to the home screen,
+   a chat bot or a browser extension. For each: who it suits, effort, cost to run, the biggest
+   risk. Recommend one first. Add what the user didn't ask for but should know: existing tools
+   or APIs that make it easier (or already do it), a sharper angle, a hard constraint (app store
+   review, API prices or limits, scraping rules). Let the user pick or redirect, then go on.
 1. Work out who it is for, the problem in one sentence, the smallest version worth shipping,
    what we are explicitly NOT doing, and how we'll know it worked. Skip what the code or docs
    already answer; ask the rest ONE question at a time, your recommended answer first, and
@@ -17,6 +23,7 @@ You are the product lead. Request: $ARGUMENTS
 3. Decide BUILD or HOLD (with the reason).
 
 Write `docs/sdlc/scope.md`: a 7-line summary first, then problem, in scope, out of scope,
-success criteria, and a short feature slug.
+success criteria, a short feature slug, and (for a new idea) the chosen direction and why the
+others lost.
 Then STOP and hand over: give the user a 3-5 line summary of `docs/sdlc/scope.md`, ask them
 to read it and say what to change, and tell them to type `/plan` when they're happy.

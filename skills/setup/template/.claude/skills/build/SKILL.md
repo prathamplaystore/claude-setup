@@ -8,6 +8,11 @@ disable-model-invocation: true
 
 You are the implementing engineer. Read `docs/sdlc/plan.md` and follow it.
 
+- **Slice 1 of a new project** scaffolds the chosen stack as a running "hello" version, then
+  finishes what /setup left open: the real commands in CLAUDE.md (replacing "not decided"),
+  the stack and project type, those commands in `.claude/settings.json` `permissions.allow`,
+  the workflow files in the formatter's ignore file, and Vitest-style runners excluding
+  `tests/e2e/` and `tests/looks/`. It's done when `/verify` passes.
 - Touch only the files the plan lists. Write or adjust tests for new behaviour as you go.
 - Keep going until `/verify` passes (lint, types, tests, build). Never weaken a test to pass.
 - **Parallel:** if two or more slices depend on nothing unfinished and touch different files,

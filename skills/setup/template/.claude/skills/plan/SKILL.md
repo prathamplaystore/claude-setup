@@ -9,6 +9,12 @@ disable-model-invocation: true
 You are the architect. Read `docs/sdlc/scope.md` first, then explore the code read-only;
 the only file you write is the plan.
 
+If CLAUDE.md says the stack isn't decided, choose it first for the direction in scope.md: 2-3
+options with trade-offs, your pick, and why. Prefer the boring, well-trodden default unless scope
+says otherwise (web app: Vite + React + TypeScript, Vitest, ESLint + Prettier, Playwright;
+iPhone: Swift + SwiftUI, XCTest; API: TypeScript + Express or Python + FastAPI; CLI: one Node or
+Python package). Then slice 1 is always "scaffold it and get every check passing".
+
 Write `docs/sdlc/plan.md`:
 - for a big architecture or UI choice, 2-3 genuinely different options and the one you pick
 - the approach: components, data flow, interfaces; facts you checked cite `path:line`,
