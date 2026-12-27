@@ -8,7 +8,7 @@ independent reviewers, a format hook, pre-approved safe commands, a first commit
 yes at the start) a private GitHub backup.
 
 ```
-/setup  →  /scope  →  /plan  →  /build  →  /review  →  /qa  →  /security  →  /ship
+/setup  →  /scope  →  /plan  →  /build  →  /check  →  /ship
 ```
 
 ## Works in
@@ -55,49 +55,131 @@ Open Claude Code in any project folder and type:
 ```
 
 For an empty folder, add what you're building: `/setup a habit tracker web app`.
+Type `/setup help` any time for a one-screen guide to every step.
 If another `/setup` exists, use the plugin's full name: `/project-setup:setup`.
 Claude asks to write into the project's `.claude/` folder once; approve it.
 
-## What it does
+## What `/setup` does
 
-1. **Detects your stack**: language, package manager, frameworks and the real commands for
-   install, dev, lint, format, type-check, test and build. In an empty folder it asks one
-   question and scaffolds a small working project instead.
-2. **Writes `CLAUDE.md`** with those commands, your conventions, hard rules, and a
-   "Mistakes to avoid" list that grows whenever Claude gets something wrong.
-3. **Adds the workflow** to the project's `.claude/` folder (details below).
-4. **Pre-approves safe commands** in `.claude/settings.json`: your test, lint and build
-   commands and read-only git. Deploys, migrations and anything destructive are never
-   pre-approved.
-5. **Adds a format hook** (below).
-6. **Runs the checks**, commits as `chore: project setup via /setup`, and, if the GitHub CLI
-   is logged in and there's no remote yet, asks once at the start, then creates a **private** repo
-   and pushes.
+It asks at most two things, in one message at the start: whether to back up to a private
+GitHub repo (skipped if your own rules already say), and, for an empty folder, what you're
+building. Then, without stopping:
 
-Everything it adds lives inside the project, so the setup is shared through git.
+1. **Detects the stack**: language, package manager, frameworks and the real commands for
+   install, dev, lint, format, type-check, test and build. An empty folder gets a small working
+   project in a sensible stack instead (Vite + React for web, FastAPI or Express for APIs...).
+2. **Sets up git**: `git init` if needed and a `.gitignore` that keeps out dependencies, build
+   output, `.env` files (but not `.env.example`), keys, credential files and QA screenshots.
+3. **Copies the workflow** into the project without overwriting anything you already have:
+   `CLAUDE.md`, `AGENTS.md` (for other tools), `TODOS.md`, and the steps and agents in `.claude/`.
+4. **Fills `CLAUDE.md`** with your stack, real commands, conventions and hard rules, plus an
+   empty "Mistakes to avoid" list that grows only with rules you approve.
+5. **Pre-approves safe commands** in `.claude/settings.json`: your lint, test and build commands
+   and read-only git. Deploys, migrations and anything destructive are never pre-approved.
+6. **Adds a format hook** (below) and checks Python runs on your machine.
+7. **Runs install and every check**. A broken check in existing code goes to `TODOS.md`; it
+   doesn't "fix" your code.
+8. **Commits** only its own files as `chore: project setup via /setup`, and backs up if you said yes.
+9. **Tells you** what it found and the steps to use next. `/setup help` repeats that any time.
 
-## The workflow
+Everything lives inside the project, so the setup travels with the repo.
 
-Each step does one job, writes its result to `docs/sdlc/<step>.md`, and stops so you can read
-it. Steps only run when you type them, so they cost nothing in context until then.
+## The steps
 
-| Command | What it does |
+One feature goes through them in order. Each step does one job, writes `docs/sdlc/<step>.md`,
+and stops so you can read it: that's where changing your mind is cheap. Steps run only when you
+type them, so they cost no context until then.
+
+```
+/scope → /plan → /build → /check (= /review + /qa + /security at once) → /ship
+any time: /verify · when the UI changed: /looks · clean-ups: /audit <target>
+```
+
+### `/scope <idea>`: decide what to build
+Works out who it's for, the problem in one sentence, the smallest version worth shipping, what's
+explicitly out, and how you'll know it worked. It skips what the code already answers and asks
+the rest one question at a time, with its recommended answer first. Ends with BUILD or HOLD.
+*Example:* `/scope let users export their habits` → a CSV export of the current month, no
+date picker yet, done when the file opens in Excel with the right rows.
+
+### `/plan`: design it, no code
+Reads the code (citing `path:line` for every fact), gives 2-3 real options for any big choice,
+lists every file to touch and why, edge cases and how each is handled, and splits the work into
+slices. Each slice ends in something you can see, has 3-6 pass/fail checks, and names its files
+and what it depends on. Ends with one end-to-end demo. Say "challenge it with <model>" for a
+second model's pre-mortem.
+
+### `/build`: implement it
+Follows the plan, touching only the files it lists, writing tests that check real outcomes, and
+keeps going until `/verify` passes. Slices that touch different files and don't depend on each
+other run **as parallel agents, each in its own git worktree**, then get merged and verified
+together. Anything outside the plan goes to `TODOS.md` instead of being done.
+
+### `/check`: all three checks at once
+Starts `/review`, `/qa` and `/security` as three independent agents at the same time (plus
+`/looks` if the UI changed), waits for all, and gives one **READY** or **NOT READY** with every
+blocking finding. Run any of them alone when that's all you need.
+
+### `/review`: code review
+A fresh agent that never saw the chat reads the plan and the whole change (committed, staged
+and new files) and hunts for bugs that pass CI but break in use: edge cases, null and boundary
+handling, concurrency, error paths, leaks, regressions and scope creep. Ranks findings Critical
+/ Major / Minor and proposes fixes without editing code. *Example finding:* "Major:
+`export.ts:42` builds the CSV with string joins, so a habit named `a,b` splits into two columns.
+Quote fields."
+
+### `/qa`: test the running app
+A fresh agent runs the real thing against scope's success criteria: Playwright in a headless
+browser for web apps (installed if missing), real HTTP requests for APIs, the real binary with
+good and bad input for CLIs. Writes the end-to-end tests to `tests/e2e/`, screenshots every
+changed screen at desktop and phone width and actually looks at them. Never changes app code to
+make a test pass. *Example finding:* "Blocker: on a 375px screen the Export button is hidden
+under the footer."
+
+### `/security`: security audit
+A fresh agent audits the change for the OWASP Top 10 (injection, broken access control, XSS,
+SSRF, unsafe deserialisation, data exposure), walks STRIDE (spoofing, tampering, repudiation,
+information disclosure, denial of service, elevation of privilege), and looks for secrets in code
+or logs, unchecked user input and missing authorisation. Reports only concrete, exploitable
+issues with file, line and fix, ranked Critical / High / Medium / Low, and says what it checked
+when it finds nothing. *Example finding:* "High: `/api/export?user=12` returns any user's data;
+check the id belongs to the signed-in user."
+
+### `/ship`: release it
+Checks every gate for **this** feature (each report must name the current feature, so an old
+pass can't slip through): `/verify` passes, no open Critical/Major review findings, no
+Blocker/Major QA failures, no Critical/High security findings, no unintended visual changes.
+Asks about pending CLAUDE.md rules, writes release notes listing only checks that actually ran,
+updates the CHANGELOG if there is one, and after your OK commits, tags `sdlc/<feature>` and
+pushes. Never deploys unless you ask.
+
+### `/verify`: the safety net
+Runs lint, format check, type-check, tests and build, all of them even if one fails, and shows
+a pass/fail table with the exact errors. Every step uses it; run it any time.
+
+### `/looks`: visual regressions
+For web apps when the UI changed. Compares screens against committed baseline screenshots, looks
+at every difference, and decides whether the plan called for it (updates that baseline, with a
+reason) or not (reports a regression). Never bulk-updates baselines to go green.
+
+### `/audit <target>`: clean-ups
+One target per run, on its own branch, never merged by Claude. Every finding needs evidence
+(`path:line`, a timing or command output), and no product behaviour changes.
+
+| Target | What it fixes |
 |---|---|
-| `/scope <idea>` | Sharpens the idea, cuts scope, defines what "done" means |
-| `/plan` | Design, files to touch, edge cases and test strategy. No code |
-| `/build` | Implements the plan and keeps going until `/verify` passes |
-| `/review` | Adversarial code review of the diff, in a fresh isolated context |
-| `/qa` | End-to-end tests against the running app (browser, API or CLI) |
-| `/security` | OWASP / STRIDE audit of the change |
-| `/ship` | Checks every gate, then commits, tags and pushes once you confirm |
-| `/verify` | Lint, types, tests and build, any time |
-| `/audit <target>` | One clean-up on its own branch, never merged: `slop` (dead code, duplicates, silent fallbacks), `tests` (tests that prove nothing, flaky, slow), `agent-docs` (stale or bloated CLAUDE.md/AGENTS.md), `perf`, `deps`, `fuzz`. Add "report only" to change nothing; it asks first whether to push a PR (or say `pr` / `local`) |
-| `/looks` | Pixel-compares the UI against baseline screenshots (when the UI changed) |
+| `slop` | dead code, unused exports and deps, duplicate helpers, single-use wrappers, ticket-number names, comments narrating the change, rolled-out flags, silently swallowed errors |
+| `tests` | tests that pass without proving anything, flaky tests (run 5 times), slow CI |
+| `agent-docs` | wrong, stale or bloated rules in `CLAUDE.md`, `AGENTS.md` and the steps |
+| `perf` | the slowest build/CI step or biggest avoidable bundle chunk, measured before and after |
+| `deps` | patch and minor updates, reading changelogs for risky ones |
+| `fuzz` | malformed and huge inputs; every crash becomes a test, then a fix |
 
-`/review`, `/qa` and `/security` run as separate agents that read the plan and the diff from
-disk, not the chat that wrote the code, so they can't rubber-stamp it. If one says
-**NOT READY**, go back to `/build`, then re-run that check. Want a second opinion from another
-model? Say so: "review with sonnet", or "also ask codex" if you have it.
+Add `report only` to change nothing. It asks at the start whether to push a PR; say `pr` or
+`local` to skip the question (scheduled runs stay local unless they say `pr`).
+
+**Second opinions:** in `/plan`, `/review`, `/security` or `/check`, name another model or agent
+("review with sonnet", "also ask codex") and it checks too, read-only.
 
 ## The format hook
 
@@ -109,8 +191,6 @@ To turn it off, delete the `hooks` block in `.claude/settings.json`.
 
 ## Habits that make it work
 
-- After `/scope`, `/plan` and `/build`, Claude stops, summarises the step's file and asks you to
-  read it. That's where changing your mind is cheap: say what to change, or type the next step.
 - One feature per cycle. For a one-line tweak, `/build` and `/review` are enough; anything
   touching auth, payments or data gets every step.
 - Open work lives in `TODOS.md`, tagged **You:** or **Claude:**, and Claude ends a turn that
@@ -126,10 +206,11 @@ To turn it off, delete the `hooks` block in `.claude/settings.json`.
 ```
 .claude-plugin/          plugin and marketplace manifests (plugin name: project-setup)
 skills/setup/SKILL.md    the /setup instructions
+skills/setup/HELP.md     what /setup help shows
 skills/setup/template/   what /setup copies into a project
   CLAUDE.md  AGENTS.md  TODOS.md
   .claude/settings.json  .claude/hooks/format.py
-  .claude/skills/        scope plan build review qa security ship verify audit looks
+  .claude/skills/        scope plan build check review qa security ship verify audit looks
   .claude/agents/        reviewer qa security test-audit looks
 ```
 

@@ -10,9 +10,13 @@ You are the implementing engineer. Read `docs/sdlc/plan.md` and follow it.
 
 - Touch only the files the plan lists. Write or adjust tests for new behaviour as you go.
 - Keep going until `/verify` passes (lint, types, tests, build). Never weaken a test to pass.
+- **Parallel:** if two or more slices depend on nothing unfinished and touch different files,
+  and you can start agents, give each its own agent in its own git worktree, all in one
+  message. Merge their branches yourself, then run `/verify` on the whole. Slices that share
+  files or depend on another run in order, by you. Without agents, do them in order.
 - If something outside the plan seems needed, don't do it: note it in
   `docs/sdlc/build-notes.md` and append it to `TODOS.md`.
 
 Write `docs/sdlc/build-notes.md` (7-line summary first: what changed, how it was verified).
 Then STOP and hand over: give the user a 3-5 line summary of `docs/sdlc/build-notes.md`, ask them
-to read it and say what to change, and tell them to type `/review` when they're happy.
+to read it and say what to change, and tell them to type `/check` (or `/review`) when they're happy.

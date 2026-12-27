@@ -33,7 +33,8 @@ If a command here fails as "not found", find the real one, fix this file, and re
 ## Workflow
 Stages run one at a time, only when the user invokes them, and each writes
 `docs/sdlc/<stage>.md` and stops: `/scope` → `/plan` → `/build` → `/review` → `/qa` →
-`/security` → `/ship`. Also: `/looks` (UI changed), `/audit <target>` (clean-up, e.g. weekly).
+`/security` → `/ship`. `/check` runs review, qa and security at once. Also: `/looks` (UI
+changed), `/audit <target>` (clean-up, e.g. weekly). `/setup help` explains every step.
 Run `/verify` before saying any work is done.
 Each step's instructions are in `.claude/skills/<step>/SKILL.md`. Without slash commands, the
 user asks by name ("run review") and you follow that file. Without subagents, do review, qa

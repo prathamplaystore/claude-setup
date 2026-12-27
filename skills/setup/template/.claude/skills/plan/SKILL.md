@@ -6,8 +6,8 @@ disable-model-invocation: true
 
 # Plan (Stage 2)
 
-You are the architect. Read `docs/sdlc/scope.md` first, then explore the code read-only
-(plan mode is ideal for this stage).
+You are the architect. Read `docs/sdlc/scope.md` first, then explore the code read-only;
+the only file you write is the plan.
 
 Write `docs/sdlc/plan.md`:
 - for a big architecture or UI choice, 2-3 genuinely different options and the one you pick
@@ -15,7 +15,8 @@ Write `docs/sdlc/plan.md`:
   assumptions are labelled as such
 - every file to create or change, with a one-line reason
 - edge cases and failure modes, and how each is handled
-- slices that each end in something observable, with 3-6 pass/fail checks each, in order
+- slices that each end in something observable, with 3-6 pass/fail checks each, in order;
+  for each, the files it touches and the slices it depends on
 - the test strategy, and one end-to-end demo that proves it works
 - risks and open questions
 

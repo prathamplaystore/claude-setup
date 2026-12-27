@@ -9,6 +9,9 @@ argument-hint: [what you're building, for an empty folder]
 Make the current folder ready, with as few questions as possible. Hint (may be empty; if it
 reads literally as a dollar-sign placeholder, there is no hint): $ARGUMENTS
 
+If the hint is just `help`: show `HELP.md` (next to this file) as it is, change nothing, and
+stop.
+
 Everything to copy lives in `template/`, in the same folder as this SKILL.md. Where that is
 depends on how it was installed (personal skills folder, plugin, claude.ai, or a path someone
 pasted): use the folder you read this file from, and find it before step 2.
@@ -91,10 +94,12 @@ Keep it short: what was detected or scaffolded, anything odd, and the backup URL
 /scope <idea>   sharpen the idea and define "done"     → docs/sdlc/scope.md
 /plan           design, files, edge cases; no code     → plan.md
 /build          implement until /verify passes          → build-notes.md
-/review  /qa  /security   independent checks, each in a fresh context
+/check          /review + /qa + /security at once, as independent agents
 /ship           check every gate, commit, tag, push
 /verify any time · /audit <target> for clean-ups (slop weekly, tests monthly) · /looks when UI changed
 ```
+
+End with: "Type `/setup help` any time for what each step does." 
 
 The first time you set up a project with a format hook, also explain it in two lines:
 

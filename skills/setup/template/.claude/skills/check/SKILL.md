@@ -1,0 +1,17 @@
+---
+name: check
+description: Run /review, /qa and /security at the same time as independent agents, then give one READY or NOT READY verdict.
+disable-model-invocation: true
+---
+
+# Check (stages 4-6 at once)
+
+Start the `reviewer`, `qa` and `security` agents in parallel, in ONE message, each given the
+task in its skill (`.claude/skills/review/SKILL.md`, `qa/`, `security/`). Add `looks` if the UI
+changed in a web app. Pass on a second model if the user named one ("check with sonnet").
+
+When all have finished, read their files in `docs/sdlc/` and report one verdict: **READY**, or
+**NOT READY** with each blocking finding (from which check) and what to fix. Change no code.
+
+Without subagents, run the checks one after another yourself, following each agent's file in
+`.claude/agents/`, and say they weren't independent. Then stop: `/build` to fix, or `/ship`.
