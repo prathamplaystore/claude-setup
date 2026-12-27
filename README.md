@@ -12,6 +12,44 @@ yes at the start) a private GitHub backup.
 /setup  →  /scope  →  /plan  →  /build  →  /check  →  /ship
 ```
 
+## Install
+
+Paste a prompt into the agent you use. It installs (or updates) the skill from this public
+repo. Run it again any time to get the latest version.
+
+**Every agent on this machine (one prompt):**
+> Install the `setup` skill from https://github.com/prathamplaystore/claude-setup for every AI
+> coding agent on this machine. Download the repo to a temporary folder and copy its
+> `skills/setup` folder, replacing any older copy, to `~/.claude/skills/setup` if Claude Code is
+> installed and to `~/.agents/skills/setup` if Codex or Antigravity is (on Windows `~` is
+> `%USERPROFILE%`). Delete the temporary folder, then tell me which agents got it and how to
+> start it in each.
+
+**One agent only:**
+
+| Agent | Prompt to paste |
+|---|---|
+| Claude Code | "Install the setup skill: copy `skills/setup` from https://github.com/prathamplaystore/claude-setup to `~/.claude/skills/setup`." Or use the plugin commands below, which update by themselves. |
+| Codex | "Install the setup skill: copy `skills/setup` from https://github.com/prathamplaystore/claude-setup to `~/.agents/skills/setup`." Start it with `$setup`. |
+| Antigravity (agy) | The same prompt as Codex. Start it with `/setup`. |
+| T3 Code | Run the prompt for the agent T3 drives (Claude Code or Codex). T3's `/` menu lists only its own commands, so say "use the setup skill in `~/.agents/skills/setup` for: <idea>" (or `~/.claude/skills/setup` for Claude). |
+| Others (Cursor, Gemini CLI...) | "Download https://github.com/prathamplaystore/claude-setup and follow `skills/setup/SKILL.md` in this folder." |
+
+**Commands, if you prefer.** Claude Code plugin (updates by itself):
+```
+/plugin marketplace add prathamplaystore/claude-setup
+/plugin install project-setup@prathamplaystore
+```
+Copying by hand (macOS/Linux; on Windows use `%USERPROFILE%` in place of `~`):
+```
+git clone --depth 1 https://github.com/prathamplaystore/claude-setup /tmp/claude-setup
+cp -r /tmp/claude-setup/skills/setup ~/.claude/skills/    # Claude Code
+cp -r /tmp/claude-setup/skills/setup ~/.agents/skills/    # Codex, Antigravity
+```
+claude.ai and cloud sessions: add the plugin at claude.ai/customize/plugins.
+
+Python 3 must be on your PATH for the format hook.
+
 ## Works in
 
 | Where | How to start | What's different |
@@ -21,31 +59,12 @@ yes at the start) a private GitHub backup.
 | Claude Agent SDK | ask "run setup" | Load skills with `settingSources: ["user", "project"]` and allow the `Skill` tool. |
 | Codex (CLI, IDE, app) | `$setup` | Reads `AGENTS.md`; can copy the steps to `.agents/skills/` so `$scope`, `$plan`... work; no format hook, so `/verify` formats. |
 | Antigravity (`agy`) | `/setup` | Same as Codex: `AGENTS.md` and `.agents/skills/`, so `/scope`, `/plan`... work. |
+| T3 Code | say "use the setup skill" | Runs Claude Code or Codex underneath; its `/` menu shows only T3's own commands. |
 | Other agents (Cursor, Gemini CLI, Copilot...) | "follow `skills/setup/SKILL.md`" | They read `AGENTS.md`; steps run by name ("run review"); no format hook, so `/verify` formats. |
 | Plain chat, no file access | paste `SKILL.md` | Claude gives you the files to create. |
 
 Without slash commands, ask for a step by name. Without subagents, review, QA and security run
 as a fresh pass in the same session, and Claude says they weren't independent.
-
-## Install
-
-**Claude Code (terminal or desktop app):** run this once, in any session:
-
-```
-/plugin marketplace add prathamplaystore/claude-setup
-/plugin install project-setup@prathamplaystore
-```
-
-**claude.ai and cloud projects:** add the plugin to your account at
-claude.ai/customize/plugins, so cloud sessions can use it too.
-
-**Codex and Antigravity (agy):** copy `skills/setup` to `~/.agents/skills/setup` (Windows:
-`%USERPROFILE%\.agents\skills\setup`), then type `$setup` (Codex) or `/setup` (agy) in a project.
-
-**Manual alternative:** copy `skills/setup` from this repo to your personal skills folder
-(`~/.claude/skills/setup` on macOS/Linux, `%USERPROFILE%\.claude\skills\setup` on Windows).
-
-Python 3 must be on your PATH for the format hook.
 
 ## Use
 
