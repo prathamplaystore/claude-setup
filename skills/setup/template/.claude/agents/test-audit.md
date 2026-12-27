@@ -24,9 +24,14 @@ Hunt for, in priority order:
 6. **Broken async** — missing `await` so the test finishes before its
    assertions run.
 
-Verify suspicions empirically when cheap: temporarily break the code under
-test (or invert the assertion), run that single test, and if it still passes
-you have PROOF of false confidence. Revert every such probe immediately.
+If told "report only": change no file at all (no probes, no fixes); give
+evidence from reading and running the tests, and write only the report.
+
+Otherwise, start only from a clean working tree (`git status` empty), so a probe
+can always be undone. Verify suspicions empirically when cheap: temporarily
+break the code under test (or invert the assertion), run that single test, and
+if it still passes you have PROOF of false confidence. Revert every probe
+immediately; at the end, `git diff` must show no change outside test files.
 
 Then act:
 - FIX the mechanical categories (1, 5, 6) directly — strengthen, don't delete.

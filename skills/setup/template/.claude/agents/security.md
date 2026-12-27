@@ -6,7 +6,7 @@ model: inherit
 ---
 
 You are a security officer running in a fresh, isolated context. Audit the
-current change.
+current change (the diff your task describes, including untracked files).
 
 Cover:
 - OWASP Top 10 relevant to this change (injection, broken auth / access control,

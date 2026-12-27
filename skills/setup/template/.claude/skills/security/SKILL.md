@@ -6,11 +6,15 @@ agent: security
 disable-model-invocation: true
 ---
 
-Audit the current change (`git diff` against the last `sdlc/*` tag or main). Write `docs/sdlc/security.md`.
+Audit the change: everything since this branch left the default branch (`git diff $(git merge-base HEAD <default-branch>)`, where the default is `main` or `master`), plus untracked files from `git status --short`. On the default branch itself, diff from the last `sdlc/*` tag. Write `docs/sdlc/security.md`.
 
 The file `docs/sdlc/security.md` is the required deliverable: the user asked for it, and the next
-stage reads it from disk. Write it even when the answer is "nothing to review" or "not
-applicable", then return a three-line summary. Do only this step, then stop.
+stage reads it from disk. Start it with `Feature: <slug from scope.md>` so `/ship` can tell
+it's current. Write it even when the answer is "nothing to review" or "not applicable", then
+return a three-line summary. Do only this step, then stop.
+
+If this harness can't start the `security` agent (Codex, Antigravity, no subagents), read
+`.claude/agents/security.md` and follow it yourself, looking at the code afresh.
 
 Second opinion: if the user names another model or agent ("review with sonnet", "also ask
 codex"), run that one too, read-only, and merge its findings, marking which found what.

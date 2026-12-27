@@ -4,8 +4,8 @@
 [Claude Code](https://claude.com/claude-code), claude.ai projects, the Agent SDK or another agent.
 Type `/setup` in a new or existing folder, approve once, and the project gets a filled-in
 `CLAUDE.md` (plus an `AGENTS.md` for other tools), a step-by-step build workflow with
-independent reviewers, a format hook, pre-approved safe commands, a first commit, and a private
-GitHub backup.
+independent reviewers, a format hook, pre-approved safe commands, a first commit, and (if you say
+yes at the start) a private GitHub backup.
 
 ```
 /setup  →  /scope  →  /plan  →  /build  →  /review  →  /qa  →  /security  →  /ship
@@ -31,7 +31,8 @@ as a fresh pass in the same session, and Claude says they weren't independent.
 **Claude Code (terminal or desktop app):** run this once, in any session:
 
 ```
-/plugin install project-setup --marketplace prathamplaystore/claude-setup
+/plugin marketplace add prathamplaystore/claude-setup
+/plugin install project-setup@prathamplaystore
 ```
 
 **claude.ai and cloud projects:** add the plugin to your account at
@@ -70,7 +71,8 @@ Claude asks to write into the project's `.claude/` folder once; approve it.
    pre-approved.
 5. **Adds a format hook** (below).
 6. **Runs the checks**, commits as `chore: project setup via /setup`, and, if the GitHub CLI
-   is logged in and there's no remote yet, creates a **private** repo and pushes.
+   is logged in and there's no remote yet, asks once at the start, then creates a **private** repo
+   and pushes.
 
 Everything it adds lives inside the project, so the setup is shared through git.
 
@@ -89,7 +91,7 @@ it. Steps only run when you type them, so they cost nothing in context until the
 | `/security` | OWASP / STRIDE audit of the change |
 | `/ship` | Checks every gate, then commits, tags and pushes once you confirm |
 | `/verify` | Lint, types, tests and build, any time |
-| `/audit <target>` | One clean-up on its own branch, never merged: `slop` (dead code, duplicates, silent fallbacks), `tests` (tests that prove nothing, flaky, slow), `agent-docs` (stale or bloated CLAUDE.md/AGENTS.md), `perf`, `deps`, `fuzz`. Add "report only" to change nothing |
+| `/audit <target>` | One clean-up on its own branch, never merged: `slop` (dead code, duplicates, silent fallbacks), `tests` (tests that prove nothing, flaky, slow), `agent-docs` (stale or bloated CLAUDE.md/AGENTS.md), `perf`, `deps`, `fuzz`. Add "report only" to change nothing; it asks first whether to push a PR (or say `pr` / `local`) |
 | `/looks` | Pixel-compares the UI against baseline screenshots (when the UI changed) |
 
 `/review`, `/qa` and `/security` run as separate agents that read the plan and the diff from
@@ -117,7 +119,7 @@ To turn it off, delete the `hooks` block in `.claude/settings.json`.
   asks you. Only rules you confirm go into `CLAUDE.md`, so one-off denials don't bloat it.
   `/ship` asks about any still waiting.
 - Run features in parallel sessions, each in its own git worktree (`claude -w`).
-- Schedule clean-ups if you like, e.g. `/schedule every Monday 9am: /audit slop`.
+- Schedule clean-ups if you like, e.g. `/schedule every Monday 9am: /audit slop pr`.
 
 ## What's in this repo
 
@@ -138,9 +140,10 @@ cheaper.
 ## Troubleshooting
 
 - **`/setup` isn't in the `/` menu:** check the plugin is installed and enabled (`/plugin`), or
-  for a manual install that `SKILL.md` sits directly in `~/.claude/skills/setup`. Then run
-  `/reload-skills`.
-- **The new commands don't show after setup:** run `/reload-skills`.
+  for a manual install that `SKILL.md` sits directly in `~/.claude/skills/setup`. Then start a
+  new session.
+- **The new commands don't show after setup:** ask by name instead ("run scope: <idea>"); they
+  appear in the `/` menu in your next session.
 - **A step says a command doesn't exist:** run `/setup` again; it re-detects and fixes
   `CLAUDE.md`.
 

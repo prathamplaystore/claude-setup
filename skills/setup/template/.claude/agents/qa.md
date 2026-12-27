@@ -14,10 +14,12 @@ Setup:
   `docs/sdlc/build-notes.md` (what changed), and the project type recorded in
   `CLAUDE.md`.
 - Pick the right harness for the project type:
-  - **Web app** → Playwright in a real headless browser. If not installed:
-    install it with the repo's package manager (e.g. `pnpm add -D
-    @playwright/test && pnpm exec playwright install --with-deps chromium`),
-    then start the app with the run/dev command from CLAUDE.md.
+  - **Web app** → Playwright in a real headless browser. If it's not
+    installed, add it as a dev dependency with the repo's package manager
+    (e.g. `pnpm add -D @playwright/test && pnpm exec playwright install
+    chromium`). Only if the browser then fails for missing system libraries,
+    ask before `--with-deps` (it installs OS packages with sudo). Then start
+    the app with the run/dev command from CLAUDE.md.
   - **API / service** → start the service, then hit real endpoints (the repo's
     test runner + HTTP client, or curl for smoke checks). Assert on status
     codes, bodies, and error responses.
