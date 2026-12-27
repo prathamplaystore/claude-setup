@@ -108,20 +108,26 @@ For a new idea it first lays out 2-3 genuinely different directions (say a nativ
 a web app on the home screen, or a chat bot), each with who it suits, effort, running cost and
 biggest risk, recommends one, and adds what you didn't ask: existing tools or APIs that help (or
 already do it), a sharper angle, hard limits like app-store review or API prices. Then it works
-out who it's for, the problem in one sentence, the smallest version worth shipping, what's
+out who it's for, the **appetite** (how much time this is worth: an afternoon, a few days, a
+week or two; a budget, not an estimate), the problem in one sentence, the smallest version worth shipping, what's
 explicitly out, and how you'll know it worked. It skips what the code already answers and asks
-the rest one question at a time, with its recommended answer first. Ends with BUILD or HOLD.
+the rest one question at a time, with its recommended answer first. For a new idea or a feature users will notice it then **works backwards**: a 5-line launch-day
+press release and three FAQ answers a sceptic would ask. If that can't be written convincingly,
+that's a reason to hold. Ends with BUILD or HOLD.
 *Example:* `/scope let users export their habits` → a CSV export of the current month, no
 date picker yet, done when the file opens in Excel with the right rows.
 
 ### `/plan`: design it, no code
 For a new project it first picks the stack for the chosen direction (options, a boring default
 unless there's a reason, and why), and makes slice 1 "scaffold it and get every check passing".
-Then it reads the code (citing `path:line` for every fact), gives 2-3 real options for any big choice,
+The plan must fit `/scope`'s appetite: if it doesn't, scope gets cut, not the time stretched.
+It reads the code (citing `path:line` for every fact), gives 2-3 real options for any big choice,
 lists every file to touch and why, edge cases and how each is handled, and splits the work into
 slices. Each slice ends in something you can see, has 3-6 pass/fail checks, and names its files
-and what it depends on. Ends with one end-to-end demo. Say "challenge it with <model>" for a
-second model's pre-mortem.
+and what it depends on. It lists the **one-way doors** (decisions that are costly to undo: data schema, public API,
+platform, paid services) for you to confirm, and decides the rest itself. A **pre-mortem**
+("three months on, this failed: the three likeliest reasons") shapes the plan. Ends with one
+end-to-end demo. Say "challenge it with <model>" for a second model's pre-mortem too.
 
 ### `/build`: implement it
 A new project's first slice scaffolds the chosen stack and fills in what `/setup` left open:
@@ -252,7 +258,9 @@ session.
 
 ## Thanks
 
-Several ideas (the `/audit` targets, one-question-at-a-time scoping, plan slices with pass/fail
+Product ideas borrowed with thanks: Amazon's Working Backwards (press release and FAQ) and
+one-way vs two-way doors, Basecamp's Shape Up (appetite), and the pre-mortem as Shreyas Doshi
+champions it. Several workflow ideas (the `/audit` targets, one-question-at-a-time scoping, plan slices with pass/fail
 checks, second-model reviews, Codex `agents/openai.yaml`) come from Shantanu Goel's
 [skills](https://github.com/shantanugoel/skills).
 

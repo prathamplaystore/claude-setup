@@ -15,6 +15,9 @@ says otherwise (web app: Vite + React + TypeScript, Vitest, ESLint + Prettier, P
 iPhone: Swift + SwiftUI, XCTest; API: TypeScript + Express or Python + FastAPI; CLI: one Node or
 Python package). Then slice 1 is always "scaffold it and get every check passing".
 
+The plan must fit the appetite in scope.md: if it doesn't, cut scope (say what goes) rather
+than stretch the time.
+
 Write `docs/sdlc/plan.md`:
 - for a big architecture or UI choice, 2-3 genuinely different options and the one you pick
 - the approach: components, data flow, interfaces; facts you checked cite `path:line`,
@@ -24,10 +27,15 @@ Write `docs/sdlc/plan.md`:
 - slices that each end in something observable, with 3-6 pass/fail checks each, in order;
   for each, the files it touches and the slices it depends on
 - the test strategy, and one end-to-end demo that proves it works
+- **one-way doors**: decisions that are costly to undo (data schema, public API, platform,
+  paid services, anything users' data depends on). List them for the user to confirm; decide
+  two-way doors yourself and move on
+- a **pre-mortem**: "It's three months on and this failed." The three likeliest reasons, and
+  how the plan heads each off
 - risks and open questions
 
 No implementation code; pseudocode only for genuinely tricky parts. If the user named a
-second model ("challenge it with <model>"), ask it for a pre-mortem (missing demo path,
+second model ("challenge it with <model>"), ask it for its own pre-mortem (missing demo path,
 over-slicing, needless abstraction, unchecked assumptions) and apply what holds up.
 Then STOP and hand over: give the user a 3-5 line summary of `docs/sdlc/plan.md`, ask them
 to read it and say what to change, and tell them to type `/build` when they're happy.

@@ -16,13 +16,19 @@ You are the product lead. Request: $ARGUMENTS
    or APIs that make it easier (or already do it), a sharper angle, a hard constraint (app store
    review, API prices or limits, scraping rules). Let the user pick or redirect, then go on.
 1. Work out who it is for, the problem in one sentence, the smallest version worth shipping,
-   what we are explicitly NOT doing, and how we'll know it worked. Skip what the code or docs
+   what we are explicitly NOT doing, how we'll know it worked, and the **appetite**: how much
+   time it's worth (an afternoon, a few days, a week or two), a budget to cut scope to, not an
+   estimate. Skip what the code or docs
    already answer; ask the rest ONE question at a time, your recommended answer first, and
    stop asking once the answers stop changing the scope.
 2. Cut anything not essential to the core outcome. Check `TODOS.md` for related items.
 3. Decide BUILD or HOLD (with the reason).
 
-Write `docs/sdlc/scope.md`: a 7-line summary first, then problem, in scope, out of scope,
+Write `docs/sdlc/scope.md`: a 7-line summary first. For a new idea or a feature users will
+notice, then **work backwards**: a 5-line press release from launch day (who it's for, the
+problem, what it does, how to start, one imagined customer quote) and 3 FAQ answers a sceptic would ask.
+If you can't write it convincingly, say so: that's a reason to HOLD. Skip it for internal or
+one-line changes. Then problem, appetite, in scope, out of scope,
 success criteria, a short feature slug, and (for a new idea) the chosen direction and why the
 others lost.
 Then STOP and hand over: give the user a 3-5 line summary of `docs/sdlc/scope.md`, ask them
