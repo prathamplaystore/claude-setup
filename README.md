@@ -19,6 +19,7 @@ GitHub backup.
 | Claude Code cloud sessions and claude.ai projects | `/setup` (plugin on your account) | Works on the session's repo and branch; no new repo is made. |
 | Claude Agent SDK | ask "run setup" | Load skills with `settingSources: ["user", "project"]` and allow the `Skill` tool. |
 | Codex (CLI, IDE, app) | `$setup` | Reads `AGENTS.md`; can copy the steps to `.agents/skills/` so `$scope`, `$plan`... work; no format hook, so `/verify` formats. |
+| Antigravity (`agy`) | `/setup` | Same as Codex: `AGENTS.md` and `.agents/skills/`, so `/scope`, `/plan`... work. |
 | Other agents (Cursor, Gemini CLI, Copilot...) | "follow `skills/setup/SKILL.md`" | They read `AGENTS.md`; steps run by name ("run review"); no format hook, so `/verify` formats. |
 | Plain chat, no file access | paste `SKILL.md` | Claude gives you the files to create. |
 
@@ -36,8 +37,8 @@ as a fresh pass in the same session, and Claude says they weren't independent.
 **claude.ai and cloud projects:** add the plugin to your account at
 claude.ai/customize/plugins, so cloud sessions can use it too.
 
-**Codex:** copy `skills/setup` to `~/.agents/skills/setup` (Windows:
-`%USERPROFILE%\.agents\skills\setup`), then type `$setup` in a project.
+**Codex and Antigravity (agy):** copy `skills/setup` to `~/.agents/skills/setup` (Windows:
+`%USERPROFILE%\.agents\skills\setup`), then type `$setup` (Codex) or `/setup` (agy) in a project.
 
 **Manual alternative:** copy `skills/setup` from this repo to your personal skills folder
 (`~/.claude/skills/setup` on macOS/Linux, `%USERPROFILE%\.claude\skills\setup` on Windows).

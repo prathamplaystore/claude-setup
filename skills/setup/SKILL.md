@@ -19,10 +19,11 @@ Agent SDK and other agents all differ. Use what this session has and say what it
 - No `git` or `gh`: skip those steps and tell the user what to run later.
 - Working in a cloud copy of a repo: commit to the session's branch; never create another repo.
 - Can't write files at all (plain chat): give the files as text with their paths, and stop.
-- **Codex:** it reads `AGENTS.md` (not CLAUDE.md) and runs skills from `.agents/skills/`, as
-  `$name`. Claude Code hooks and `context: fork` don't apply there. If the user works in Codex,
-  also copy `.claude/skills/*` to `.agents/skills/` (ask first if that folder exists) so
-  `$scope`, `$plan`... work, and say the formatter runs during `/verify`.
+- **Codex and Antigravity (agy):** both read `AGENTS.md` (not CLAUDE.md) and load skills from
+  `.agents/skills/` (Codex runs them as `$name`, agy as `/name`). Claude Code hooks and
+  `context: fork` don't apply there. If the user works in either, also copy `.claude/skills/*`
+  to `.agents/skills/` (ask first if that folder exists) so the steps work, and say the
+  formatter runs during `/verify`.
 
 ## 1. Detect or scaffold
 
