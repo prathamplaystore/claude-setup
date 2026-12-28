@@ -27,6 +27,8 @@ Write `docs/sdlc/plan.md`:
 - slices that each end in something observable, with 3-6 pass/fail checks each, in order;
   for each, the files it touches and the slices it depends on
 - the test strategy, and one end-to-end demo that proves it works
+- **going live**: if it deploys or publishes anything, write those steps in a `## Go live`
+  section, never as a slice. `/ship` runs them after `/check`, and only on the user's yes
 - **one-way doors**: decisions that are costly to undo (data schema, public API, platform,
   paid services, anything users' data depends on), each marked `Confirmed: no` until the
   user says yes to it. Decide two-way doors yourself and move on

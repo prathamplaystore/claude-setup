@@ -26,4 +26,6 @@ After the user confirms:
 1. Commit the code together with `docs/sdlc/`, CLAUDE.md and TODOS.md (the worksheet ships
    with the work).
 2. Add an annotated tag `sdlc/<feature-slug>` (slug from scope.md).
-3. Push the branch and tag to `origin` if it exists. Never deploy unless the user asks.
+3. Push the branch and tag to `origin` if it exists.
+4. If plan.md has a `## Go live` section, ask the user a plain yes/no to go live. On a yes, run
+   those steps and check the live version works. Otherwise never deploy unless the user asks.

@@ -23,9 +23,12 @@ means re-plan that part before building) and commit it.
   and you can start agents, give each its own agent in its own git worktree, all in one
   message. Merge their branches yourself, then run `/verify` on the whole. Slices that share
   files or depend on another run in order, by you. Without agents, do them in order.
+- Never deploy or publish here. If the plan has a slice that goes live, skip it and move its
+  steps to a `## Go live` section in plan.md for `/ship`.
 - If something outside the plan seems needed, don't do it: note it in
   `docs/sdlc/build-notes.md` and append it to `TODOS.md`.
 
 Write `docs/sdlc/build-notes.md` (7-line summary first: what changed, how it was verified).
 Then STOP and hand over: give the user a 3-5 line summary of `docs/sdlc/build-notes.md`, ask them
-to read it and say what to change, and tell them to type `/check` (or `/review`) when they're happy.
+to read it and say what to change, and tell them to type `/check` (or `/review`) when they're happy. End the Pending list with the
+stages still to come: `/check`, then `/ship` (which goes live, if the plan says so).

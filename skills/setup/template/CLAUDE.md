@@ -32,7 +32,8 @@ If a command here fails as "not found", find the real one, fix this file, and re
 - Docs in `docs/` open with a 7-line summary, so `head -7` tells a reader if it's the right doc.
 - Open work lives in `TODOS.md`, each line starting **You:** or **Claude:**. Out-of-scope finds
   go there too; don't start them unasked. When a turn ends with work open, finish with a short
-  numbered **Pending** list from it, "You:" items first.
+  numbered **Pending** list from it, "You:" items first. Until `/ship` is done, end it with the
+  next workflow stages (for example `/check`, then `/ship`).
 
 ## Workflow
 Stages run one at a time, only when the user invokes them, and each writes

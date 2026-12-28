@@ -194,7 +194,8 @@ pass can't slip through): `/verify` passes, no open Critical/Major review findin
 Blocker/Major QA failures, no Critical/High security findings, no unintended visual changes.
 Asks about pending CLAUDE.md rules, writes release notes listing only checks that actually ran,
 updates the CHANGELOG if there is one, and after your OK commits, tags `sdlc/<feature>` and
-pushes. Never deploys unless you ask.
+pushes. If the plan has a Go live step, it asks once more, then deploys and checks the live
+version. `/plan` and `/build` never deploy. Otherwise it never deploys unless you ask.
 
 ### `/verify`: the safety net
 Runs lint, format check, type-check, tests and build, all of them even if one fails, and shows

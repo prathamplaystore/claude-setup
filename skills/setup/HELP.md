@@ -12,7 +12,7 @@ so you can read it and say what to change.
 | `/review` | A fresh agent hunts for bugs, regressions and scope creep in the change | `review.md` |
 | `/qa` | A fresh agent runs the real app (Playwright for web, real requests for APIs, the real binary for CLIs) against scope's success criteria | `qa.md`, e2e tests |
 | `/security` | A fresh agent audits the change: OWASP Top 10, STRIDE, secrets, missing auth checks | `security.md` |
-| `/ship` | Checks every gate is passed for THIS feature, shows the release notes, and after your OK commits, tags and pushes | `ship.md`, a tag |
+| `/ship` | Checks every gate is passed for THIS feature, shows the release notes, and after your OK commits, tags and pushes, then goes live if the plan has a Go live step (after another yes) | `ship.md`, a tag |
 | `/verify` | Lint, types, tests and build, any time | a pass/fail table |
 | `/looks` | Pixel-compares screens against baselines when the UI changed | `looks.md` |
 | `/audit <target>` | One clean-up on its own branch: `slop`, `tests`, `agent-docs`, `perf`, `deps` or `fuzz`; "report only" changes nothing | `audits.md`, maybe a PR |
