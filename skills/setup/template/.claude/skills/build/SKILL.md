@@ -29,6 +29,13 @@ means re-plan that part before building) and commit it.
   `docs/sdlc/build-notes.md` and append it to `TODOS.md`.
 
 Write `docs/sdlc/build-notes.md` (7-line summary first: what changed, how it was verified).
+
+**Let the user try it.** Start the app on this machine (dev server, simulator, or the CLI with
+a sample input) and give the user the link or the exact command, plus 2-3 things to try from
+the plan's demo. If it can't run here, say why and what they can look at instead. Passing tests
+is not the same as the user seeing it.
+
 Then STOP and hand over: give the user a 3-5 line summary of `docs/sdlc/build-notes.md`, ask them
-to read it and say what to change, and tell them to type `/check` (or `/review`) when they're happy. End the Pending list with the
-stages still to come: `/check`, then `/ship` (which goes live, if the plan says so).
+to try it and say what to change, and tell them to type `/check` (or `/review`) when they're
+happy. End the Pending list with the stages still to come: `/check`, then `/ship` (which goes
+live, if the plan says so).

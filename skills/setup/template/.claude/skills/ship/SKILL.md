@@ -27,5 +27,8 @@ After the user confirms:
    with the work).
 2. Add an annotated tag `sdlc/<feature-slug>` (slug from scope.md).
 3. Push the branch and tag to `origin` if it exists.
-4. If plan.md has a `## Go live` section, ask the user a plain yes/no to go live. On a yes, run
-   those steps and check the live version works. Otherwise never deploy unless the user asks.
+4. If plan.md has a `## Go live` section, first **rehearse** it on this machine: run the whole
+   flow end to end with the real services, in the platform's local runtime where it has one
+   (scheduled jobs included), and show the user the result to try. Fix what fails. Then ask a
+   plain yes/no to go live. On a yes, run the Go live steps and check the live version works.
+   Otherwise never deploy unless the user asks.

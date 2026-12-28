@@ -156,7 +156,8 @@ the real commands in CLAUDE.md, the pre-approved commands and the formatter sett
 it follows the plan, touching only the files it lists, writing tests that check real outcomes, and
 keeps going until `/verify` passes. Slices that touch different files and don't depend on each
 other run **as parallel agents, each in its own git worktree**, then get merged and verified
-together. Anything outside the plan goes to `TODOS.md` instead of being done.
+together. Anything outside the plan goes to `TODOS.md` instead of being done. At the end it
+starts the app on your machine and gives you the link or command to try it yourself.
 
 ### `/check`: all three checks at once
 Starts `/review`, `/qa` and `/security` as three independent agents at the same time (plus
@@ -194,7 +195,8 @@ pass can't slip through): `/verify` passes, no open Critical/Major review findin
 Blocker/Major QA failures, no Critical/High security findings, no unintended visual changes.
 Asks about pending CLAUDE.md rules, writes release notes listing only checks that actually ran,
 updates the CHANGELOG if there is one, and after your OK commits, tags `sdlc/<feature>` and
-pushes. If the plan has a Go live step, it asks once more, then deploys and checks the live
+pushes. If the plan has a Go live step, it first rehearses the whole flow on your machine with
+the real services and shows you the result, then asks once more, deploys and checks the live
 version. `/plan` and `/build` never deploy. Otherwise it never deploys unless you ask.
 
 ### `/verify`: the safety net

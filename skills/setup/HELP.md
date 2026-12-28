@@ -7,12 +7,12 @@ so you can read it and say what to change.
 |---|---|---|
 | `/scope <idea>` | For a new idea, first offers 2-3 different directions (app, web, bot...) with trade-offs and things you didn't think of; then asks only what's still open, one question at a time, sets an appetite (how much time it's worth), shows you a launch-day press release and asks you the sceptic's FAQ questions for anything users will see, decides build or hold | direction, press release, appetite, in/out of scope, how we'll know it worked |
 | `/plan` | Designs it without writing code: picks the stack for a new project, fits the appetite by cutting scope, options for big choices, every file to touch, hard-to-undo decisions for you to confirm, a pre-mortem, slices with pass/fail checks, an end-to-end demo | `plan.md` |
-| `/build` | Builds the plan with tests until `/verify` passes; a new project's first slice scaffolds the stack and fills in the real commands; slices that touch separate files run as parallel agents | working code, `build-notes.md` |
+| `/build` | Builds the plan with tests until `/verify` passes; a new project's first slice scaffolds the stack and fills in the real commands; slices that touch separate files run as parallel agents; ends by starting the app locally for you to try | working code, `build-notes.md` |
 | `/check` | Runs `/review`, `/qa` and `/security` at the same time as three independent agents, then gives one READY / NOT READY | all three reports |
 | `/review` | A fresh agent hunts for bugs, regressions and scope creep in the change | `review.md` |
 | `/qa` | A fresh agent runs the real app (Playwright for web, real requests for APIs, the real binary for CLIs) against scope's success criteria | `qa.md`, e2e tests |
 | `/security` | A fresh agent audits the change: OWASP Top 10, STRIDE, secrets, missing auth checks | `security.md` |
-| `/ship` | Checks every gate is passed for THIS feature, shows the release notes, and after your OK commits, tags and pushes, then goes live if the plan has a Go live step (after another yes) | `ship.md`, a tag |
+| `/ship` | Checks every gate is passed for THIS feature, shows the release notes, and after your OK commits, tags and pushes, then, if the plan has a Go live step, rehearses it on your machine, shows you, and goes live after another yes | `ship.md`, a tag |
 | `/verify` | Lint, types, tests and build, any time | a pass/fail table |
 | `/looks` | Pixel-compares screens against baselines when the UI changed | `looks.md` |
 | `/audit <target>` | One clean-up on its own branch: `slop`, `tests`, `agent-docs`, `perf`, `deps` or `fuzz`; "report only" changes nothing | `audits.md`, maybe a PR |
