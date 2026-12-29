@@ -38,4 +38,4 @@ is not the same as the user seeing it.
 Then STOP and hand over: give the user a 3-5 line summary of `docs/sdlc/build-notes.md`, ask them
 to try it and say what to change, and tell them to type `/check` (or `/review`) when they're
 happy. End the Pending list with the stages still to come: `/check`, then `/ship` (which goes
-live, if the plan says so).
+live, if the plan says so), then an optional `/audit` clean-up.

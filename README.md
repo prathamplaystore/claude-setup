@@ -198,6 +198,7 @@ updates the CHANGELOG if there is one, and after your OK commits, tags `sdlc/<fe
 pushes. If the plan has a Go live step, it first rehearses the whole flow on your machine with
 the real services and shows you the result, then asks once more, deploys and checks the live
 version. `/plan` and `/build` never deploy. Otherwise it never deploys unless you ask.
+At the end it adds an optional `/audit` clean-up to `TODOS.md` and explains what it does.
 
 ### `/verify`: the safety net
 Runs lint, format check, type-check, tests and build, all of them even if one fails, and shows

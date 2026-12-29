@@ -23,7 +23,10 @@ migration and rollback notes if any, and a conventional commit title and body. I
 keeps a CHANGELOG.md and users will notice the change, add an entry. Present it and WAIT.
 
 After the user confirms:
-1. Commit the code together with `docs/sdlc/`, CLAUDE.md and TODOS.md (the worksheet ships
+1. If `TODOS.md` has no `/audit` line yet, add one:
+   `- You: (optional) run /audit slop report only, then /audit tests report only. They check for
+   dead code and tests that prove nothing, and change nothing.`
+   Then commit the code together with `docs/sdlc/`, CLAUDE.md and TODOS.md (the worksheet ships
    with the work).
 2. Add an annotated tag `sdlc/<feature-slug>` (slug from scope.md).
 3. Push the branch and tag to `origin` if it exists.
@@ -32,3 +35,9 @@ After the user confirms:
    (scheduled jobs included), and show the user the result to try. Fix what fails. Then ask a
    plain yes/no to go live. On a yes, run the Go live steps and check the live version works.
    Otherwise never deploy unless the user asks.
+5. Hand over in plain lines: what shipped (and the live link, if it went live), then the
+   optional next step: "`/audit` is an optional clean-up. Each run checks one area: `slop`
+   (dead or duplicated code), `tests` (tests that prove nothing, flaky tests), `deps`
+   (updates), `perf`, `agent-docs` or `fuzz`. Add `report only` to just get findings. Without
+   it, fixes go on their own branch and are never merged without you."
+
