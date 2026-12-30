@@ -110,6 +110,7 @@ the commit used, and the backup URL. Then:
 /build          implement until /verify passes          → build-notes.md
 /check          /review + /qa + /security at once, as independent agents
 /ship           check every gate, commit, tag, push
+/explain flows|plan|built: optional diagrams after design, plan or build
 /verify any time · /audit <target> for clean-ups (slop weekly, tests monthly) · /looks when UI changed
 ```
 

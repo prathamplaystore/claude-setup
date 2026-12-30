@@ -42,3 +42,7 @@ Then STOP and hand over: give the user a 3-5 line summary of `docs/sdlc/build-no
 to try it and say what to change, and tell them to type `/check` (or `/review`) when they're
 happy. End the Pending list with the stages still to come: `/check`, then `/ship` (which goes
 live, if the plan says so), then an optional `/audit` clean-up.
+Also offer: "Check what was built against the plan, as diagrams, with `/explain built`?
+(yes/no)". It runs as separate agents and flags anything that differs from the plan. Add
+`- You: (optional) /explain built: compare the build with the plan before /check.` to
+`TODOS.md`, and run it on a yes.

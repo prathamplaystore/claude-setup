@@ -47,4 +47,9 @@ style sheet if step 5 ran. Add the voice rules to CLAUDE.md (and AGENTS.md if it
 `## Voice`, so later changes keep the same style.
 Commit design.md, `docs/design/` and those CLAUDE.md/AGENTS.md lines as `docs: design <slug>`
 (push too if there's an `origin`). Then STOP and hand over: a 3-5 line summary, the path to
-the mock to look at, and tell the user to type `/plan` when they're happy.
+the mock to look at, and two numbered options:
+1. `/plan` when they're happy.
+2. Optional first: "Map every flow, happy and unhappy, with `/explain flows`? (yes/no)". It
+   runs as separate agents and gives `/plan` and `/qa` a checklist of what can go wrong.
+Add `- You: (optional) /explain flows: map happy and unhappy paths before /plan.` to `TODOS.md`
+if it isn't there. If the user answers yes, run `/explain flows`.

@@ -120,6 +120,7 @@ type them, so they cost no context until then.
 
 ```
 /scope → /design → /plan → /build → /check (= /review + /qa + /security at once) → /ship
+optional diagrams: /explain flows · plan · built
 any time: /verify · when the UI changed: /looks · clean-ups: /audit <target>
 ```
 
@@ -149,6 +150,14 @@ for a bot, sample requests and errors for an API. You pick or mix. Optionally it
 and records the chosen colours, fonts and spacing. The voice rules go into CLAUDE.md, and
 `/build`, `/review` and `/qa` hold the work to the design. The mocks are pictures, never app
 code. Skipped for internal or one-line changes.
+
+### `/explain`: optional diagrams
+Offered as a yes/no after `/design`, `/plan` and `/build`, and added to `TODOS.md`. Separate
+agents work in parallel, each drawing one small Mermaid diagram (it renders on GitHub), so the
+session stays light. `flows` maps every key flow with its unhappy paths (no network, bad input,
+expired sign-in...) and what the user sees in each, a checklist `/plan` and `/qa` then use.
+`plan` shows the components, the main sequence and an ERD if data is stored. `built` maps what
+was actually built and lists where it differs from the plan, flagging anything that deploys.
 
 ### `/plan`: the engineering plan, no code
 For a new project it first picks the stack for the chosen direction (options, a boring default
@@ -269,8 +278,8 @@ skills/setup/HELP.md     what /setup help shows
 skills/setup/template/   what /setup copies into a project
   CLAUDE.md  AGENTS.md  TODOS.md
   .claude/settings.json  .claude/hooks/format.py
-  .claude/skills/        scope design plan build check review qa security ship verify audit looks
-  .claude/agents/        reviewer qa security test-audit looks
+  .claude/skills/        scope design explain plan build check review qa security ship verify audit looks
+  .claude/agents/        reviewer qa security test-audit looks explainer
 ```
 
 To customise, edit the files in `skills/setup/template/`. Agents use your session's model

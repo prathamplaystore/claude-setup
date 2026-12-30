@@ -7,7 +7,8 @@ disable-model-invocation: true
 # Plan (Stage 2)
 
 You are the architect. Read `docs/sdlc/scope.md` first, and `docs/sdlc/design.md` if it
-exists (the agreed users, voice, flows and mock: plan to them, don't redesign), then explore the code read-only;
+exists (the agreed users, voice, flows and mock: plan to them, don't redesign), and
+`docs/sdlc/explain/README.md` if it exists (every unhappy path there needs a handling), then explore the code read-only;
 the only file you write is the plan.
 
 If CLAUDE.md says the stack isn't decided, choose it first for the direction in scope.md: 2-3
@@ -43,3 +44,6 @@ over-slicing, needless abstraction, unchecked assumptions) and apply what holds 
 Commit only that file as `docs: plan <slug>` (push too if there's an `origin`), so the backup
 has it. Then STOP and hand over: give the user a 3-5 line summary of `docs/sdlc/plan.md`, list the
 one-way doors as numbered yes/no questions, ask them to read it and say what to change, and tell them to type `/build` when they're happy.
+If the plan has more than 3 parts or stores data, also offer: "See it as diagrams (components,
+main sequence, ERD) with `/explain plan`? (yes/no)", add `- You: (optional) /explain plan` to
+`TODOS.md`, and run it on a yes.

@@ -14,6 +14,7 @@ so you can read it and say what to change.
 | `/qa` | A fresh agent runs the real app (Playwright for web, real requests for APIs, the real binary for CLIs) against scope's success criteria | `qa.md`, e2e tests |
 | `/security` | A fresh agent audits the change: OWASP Top 10, STRIDE, secrets, missing auth checks | `security.md` |
 | `/ship` | Checks every gate is passed for THIS feature, shows the release notes, and after your OK commits, tags and pushes, then, if the plan has a Go live step, rehearses it on your machine, shows you, and goes live after another yes; adds an optional `/audit` to TODOS.md | `ship.md`, a tag |
+| `/explain <flows\|plan\|built>` | Optional, offered after `/design`, `/plan` and `/build` (and added to TODOS.md). Separate agents draw small diagrams in parallel: every flow with its unhappy paths and what the user sees; the planned components, main sequence and an ERD if data is stored; what was actually built and how it differs from the plan | `docs/sdlc/explain/` (Mermaid, renders on GitHub) |
 | `/verify` | Lint, types, tests and build, any time | a pass/fail table |
 | `/looks` | Pixel-compares screens against baselines when the UI changed | `looks.md` |
 | `/audit <target>` | One clean-up on its own branch: `slop`, `tests`, `agent-docs`, `perf`, `deps` or `fuzz`; "report only" changes nothing | `audits.md`, maybe a PR |

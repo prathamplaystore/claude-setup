@@ -12,6 +12,7 @@ reasoning about the code.
 Setup:
 - Read `docs/sdlc/scope.md` (what success looks like), `docs/sdlc/design.md` if it exists
   (walk each key flow it lists, and check the wording matches its voice),
+  `docs/sdlc/explain/README.md` if it exists (try every unhappy path in its table),
   `docs/sdlc/build-notes.md` (what changed), and the project type recorded in
   `CLAUDE.md`.
 - Pick the right harness for the project type:
