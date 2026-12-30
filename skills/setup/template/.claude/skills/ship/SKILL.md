@@ -26,7 +26,8 @@ After the user confirms:
 1. If `TODOS.md` has no `/audit` line yet, add one:
    `- You: (optional) run /audit slop report only, then /audit tests report only. They check for
    dead code and tests that prove nothing, and change nothing.`
-   Then commit the code together with `docs/sdlc/`, CLAUDE.md and TODOS.md (the worksheet ships
+   Then commit the code together with all of `docs/` (`docs/sdlc/` and the mock-ups in
+   `docs/design/`), CLAUDE.md and TODOS.md (the worksheet ships
    with the work).
 2. Add an annotated tag `sdlc/<feature-slug>` (slug from scope.md).
 3. Push the branch and tag to `origin` if it exists.

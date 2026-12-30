@@ -41,7 +41,8 @@ You are the product lead. Request: $ARGUMENTS
    to HOLD.
 4. Decide BUILD or HOLD (with the reason).
 
-Write `docs/sdlc/scope.md`: a 7-line summary first, then the press release (or announcement or explainer) and FAQ as agreed,
+Write `docs/sdlc/scope.md`: a 7-line summary first (first line `Feature: <slug>`, last line
+`Next stage: /design`, or `/plan` for an internal or one-line change), then the press release (or announcement or explainer) and FAQ as agreed,
 then problem, appetite, in scope, out of scope,
 success criteria, a short feature slug, and (for a new idea) the chosen direction and why the
 others lost.

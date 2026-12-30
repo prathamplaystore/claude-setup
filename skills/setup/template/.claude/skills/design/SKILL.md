@@ -46,8 +46,10 @@ scope.md doesn't already answer.
 The HTML files are pictures, not app code: `/build` never copies them in, and they don't
 choose the stack. No branding work or pixel polish beyond step 5.
 
-Write `docs/sdlc/design.md`: a 7-line summary first, then users, voice (with the sample
-lines), key flows, the chosen mock (samples inline; for screens, which layout and why), and the
+Write `docs/sdlc/design.md`: a 7-line summary first (its first line `Feature: <slug from
+scope.md>`), then users, voice (with the sample
+lines), key flows, the chosen mock (samples inline; for screens, which layout and why, with a link to each mock
+file in `docs/design/`, chosen one first), and the
 style sheet if step 5 ran. Add the voice rules to CLAUDE.md (and AGENTS.md if it exists) under
 `## Voice`, so later changes keep the same style.
 Commit design.md, `docs/design/` and those CLAUDE.md/AGENTS.md lines as `docs: design <slug>`

@@ -20,7 +20,8 @@ under `docs/sdlc/explain/`. Without agents, draw each view yourself, one after a
 | plan | 1. components and data flow, from plan.md. 2. a sequence diagram of the main flow. 3. an ERD, only if the plan stores data | `plan-components.md`, `plan-sequence.md`, `plan-erd.md` |
 | built | 1. the components and data as actually built, from the code. 2. built vs plan: what's missing, extra or different, each with `path:line`; flag anything that deploys or publishes | `built-map.md`, `built-vs-plan.md` |
 
-When they finish, write `docs/sdlc/explain/README.md`: one line per file with its summary, and
+Tell each agent to start its file with `Feature: <slug from scope.md>`. When they finish, write
+`docs/sdlc/explain/README.md` (starting with the same line): one line per file with its summary, and
 for flows the combined unhappy-path table (this is the checklist `/plan` and `/qa` use).
 Remove the matching `(optional) /explain <mode>` line from `TODOS.md`.
 For flows and plan, commit `docs/sdlc/explain/` and `TODOS.md` as `docs: explain <mode>` (push too if there's
