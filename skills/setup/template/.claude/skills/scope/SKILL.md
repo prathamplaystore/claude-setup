@@ -50,3 +50,5 @@ Commit only that file as `docs: scope <slug>` (push too if there's an `origin`),
 has it. Then STOP and hand over: give the user the headline and a 3-5 line summary of `docs/sdlc/scope.md`, ask them
 to read it and say what to change, and tell them to type `/design` when they're happy (or
 `/plan` for an internal or one-line change, which needs no design).
+
+Last, end your reply with a short numbered **Pending** list from `TODOS.md`: `You:` items first, then `Claude:` items, then the steps still to come (`/design`, `/plan`, `/build`, `/check`, `/ship`, whichever are left). Do this even if CLAUDE.md or AGENTS.md doesn't mention it. Skip the list only when `TODOS.md` is empty and no steps are left.

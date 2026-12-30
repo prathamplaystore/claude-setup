@@ -42,3 +42,5 @@ Rules:
 - Push the branch and open a PR only if the answer (or `pr`) said so. Never merge it.
 
 To run it on a schedule: `/schedule every Monday 9am: /audit slop pr`.
+
+Last, end your reply with a short numbered **Pending** list from `TODOS.md`: `You:` items first, then `Claude:` items, then the steps still to come (none, unless a PR is waiting for the user to review). Do this even if CLAUDE.md or AGENTS.md doesn't mention it. Skip the list only when `TODOS.md` is empty and no steps are left.

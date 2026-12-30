@@ -60,3 +60,5 @@ the mock to look at, and two numbered options:
    runs as separate agents and gives `/plan` and `/qa` a checklist of what can go wrong.
 Add `- You: (optional) /explain flows: map happy and unhappy paths before /plan.` to `TODOS.md`
 if it isn't there. If the user answers yes, run `/explain flows`.
+
+Last, end your reply with a short numbered **Pending** list from `TODOS.md`: `You:` items first, then `Claude:` items, then the steps still to come (`/plan`, `/build`, `/check`, `/ship`). Do this even if CLAUDE.md or AGENTS.md doesn't mention it. Skip the list only when `TODOS.md` is empty and no steps are left.

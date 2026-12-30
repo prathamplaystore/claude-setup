@@ -43,3 +43,5 @@ After the user confirms:
    (updates), `perf`, `agent-docs` or `fuzz`. Add `report only` to just get findings. Without
    it, fixes go on their own branch and are never merged without you."
 
+
+Last, end your reply with a short numbered **Pending** list from `TODOS.md`: `You:` items first, then `Claude:` items, then the steps still to come (optional `/audit` clean-up). Do this even if CLAUDE.md or AGENTS.md doesn't mention it. Skip the list only when `TODOS.md` is empty and no steps are left.

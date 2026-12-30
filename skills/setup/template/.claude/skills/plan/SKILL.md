@@ -51,3 +51,5 @@ one-way doors as numbered yes/no questions, ask them to read it and say what to 
 If the plan has more than 3 parts or stores data, also offer: "See it as diagrams (components,
 main sequence, ERD) with `/explain plan`? (yes/no)", add `- You: (optional) /explain plan` to
 `TODOS.md`, and run it on a yes.
+
+Last, end your reply with a short numbered **Pending** list from `TODOS.md`: `You:` items first, then `Claude:` items, then the steps still to come (`/build`, `/check`, `/ship`). Do this even if CLAUDE.md or AGENTS.md doesn't mention it. Skip the list only when `TODOS.md` is empty and no steps are left.

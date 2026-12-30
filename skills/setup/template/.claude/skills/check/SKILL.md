@@ -19,3 +19,5 @@ to settle something unclear) and report one verdict: **READY**, or
 
 Without subagents, run the checks one after another yourself, following each agent's file in
 `.claude/agents/`, and say they weren't independent. Then stop: `/build` to fix, or `/ship`.
+
+Last, end your reply with a short numbered **Pending** list from `TODOS.md`: `You:` items first, then `Claude:` items, then the steps still to come (`/build` to fix if NOT READY, then `/ship`). Do this even if CLAUDE.md or AGENTS.md doesn't mention it. Skip the list only when `TODOS.md` is empty and no steps are left.

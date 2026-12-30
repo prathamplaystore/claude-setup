@@ -32,3 +32,5 @@ unhappy path with no answer, a difference from the plan), and where to look. Mer
 on GitHub and in VS Code's Markdown preview. If the user wants a deeper report and the
 `pratexplain` skill is installed, mention it in one line. Then go back to the stage you came
 from: say the next command.
+
+Last, end your reply with a short numbered **Pending** list from `TODOS.md`: `You:` items first, then `Claude:` items, then the steps still to come (the stage the user came from and the ones after it). Do this even if CLAUDE.md or AGENTS.md doesn't mention it. Skip the list only when `TODOS.md` is empty and no steps are left.
