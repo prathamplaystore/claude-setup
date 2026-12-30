@@ -43,6 +43,13 @@ letter their options (1a, 1b...) so one short reply answers all of them:
   GitHub repo, `<gh user>/<folder-name>`? (yes/no)". Skip it if the user's rules or this request
   already say.
 - **Empty folder with no hint:** "What are you building? One sentence is enough."
+- **Other models:** first check quietly what's installed (`agy`, `codex`, `claude`, `lms`,
+  `ollama`, `opencode`, `pi` on PATH; an `ANTHROPIC_API_KEY`/`OPENAI_API_KEY`/`GEMINI_API_KEY`
+  set, without reading its value). Skip the question if the user's rules already say. Ask:
+  "Which other AI tools can some steps use for second opinions or parallel checks? Pick all
+  that you want: a) Antigravity (agy) b) Codex c) Claude with another model (Sonnet, Haiku)
+  d) a local model (LM Studio, Ollama, opencode, pi) e) an API key f) none". Mark the ones
+  found installed, and never list the one running this session as "other".
 With no one to answer (a headless or scheduled run), don't back up and don't create folders.
 
 ## 1. Detect, never pick
@@ -80,7 +87,10 @@ Look at the folder, ignoring `.claude/`, `.agents/`, `CLAUDE.md`, `AGENTS.md`, `
    pointing at CLAUDE.md instead of replacing it.
 3. **Fill CLAUDE.md**: name, one-line description, stack, project type, the real commands,
    conventions from the repo's layout and linters. Keep the Workflow, Hard rules and
-   Mistakes to avoid sections. No `<TODO>` may remain.
+   Mistakes to avoid sections. Fill `## Models` from the other-models answer: list only the
+   tools picked, and a suggested `Per step` line (e.g. check and audit = this session's
+   helpers + agy; drafts = local), which the user can change. With none picked, write
+   "Available: none (only this session's own helpers)". No `<TODO>` may remain.
 4. **Fill `.claude/settings.json`**: add the detected lint, format, type-check, test and
    build commands to `permissions.allow`. Never pre-allow deploys, migrations, publishing
    or anything destructive. If the project has a formatter, add `.claude/`, `.agents/`,

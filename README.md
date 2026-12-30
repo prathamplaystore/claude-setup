@@ -222,6 +222,26 @@ AI agents get worse as a conversation fills up. So any work that doesn't need yo
 Your main chat keeps only the decisions and summaries. In agents without helpers (like agy),
 the same work runs in the chat, and only the summary is shown.
 
+## Use other AI tools too
+
+During `/setup` it asks which other AI tools you have, and you pick all that you want:
+Antigravity (agy), Codex, Claude with another model (Sonnet, Haiku), a local model (LM Studio,
+Ollama, opencode, pi) or an API key. It marks the ones it found installed.
+
+Then some steps get a **second opinion** or a **parallel check** from them. For example,
+`/check` and `/audit` run Claude's own helpers and an agy pass at the same time and merge what
+both found. `/plan` gets a second pre-mortem. Drafts like commit messages can go to a local model.
+
+- Your choice is saved as a short `## Models` section in `CLAUDE.md`, with a suggested
+  "which tool for which step" line. Edit it any time.
+- **Force a model for any step** by saying so: "use codex for review", "check with agy only".
+- How to call each tool lives in `.claude/models.md`, which is only read when it's needed, so
+  your chat stays light. Each outside answer is saved to a file and summed up in a few lines.
+- It stays within each company's terms: only the official, unmodified tools, signed in as you,
+  in read-only mode, one bounded call per task, never touching their login tokens. Private
+  documents never go to cloud models.
+- Another model's finding is a lead, not a verdict: it gets checked against the code first.
+
 ## What it never does without asking
 
 - Write code before you've agreed on what to build.
@@ -255,8 +275,6 @@ the same work runs in the chat, and only the summary is shown.
 - Your open work lives in `TODOS.md`. Lines starting **You:** need you; **Claude:** lines are
   for the agent. Every reply that leaves work open ends with a short numbered **Pending** list.
 - Choices always come numbered, recommended answer first, so you can reply with just "2".
-- Want a second opinion? In `/plan`, `/review`, `/security` or `/check`, say "review with
-  sonnet" or "also ask codex", and another model checks too.
 - Running several features at once? Use one session per feature, each in its own worktree
   (`claude -w`).
 
@@ -284,6 +302,7 @@ skills/setup/SKILL.md    the /setup instructions
 skills/setup/HELP.md     what /setup help shows
 skills/setup/template/   what /setup copies into a project
   CLAUDE.md  AGENTS.md  TODOS.md
+  .claude/models.md      how to call other AI tools, read only when needed
   .claude/settings.json  .claude/hooks/format.py
   .claude/skills/        scope design explain plan build check review qa security ship verify audit looks
   .claude/agents/        reviewer qa security test-audit looks explainer verifier

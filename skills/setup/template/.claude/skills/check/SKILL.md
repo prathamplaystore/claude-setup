@@ -8,7 +8,9 @@ disable-model-invocation: true
 
 Start the `reviewer`, `qa` and `security` agents in parallel, in ONE message, each given the
 task in its skill (`.claude/skills/review/SKILL.md`, `qa/`, `security/`). Add `looks` if the UI
-changed in a web app. Pass on a second model if the user named one ("check with sonnet").
+changed in a web app. If the user named another model ("check with agy too") or CLAUDE.md `## Models` lists one
+for check, start that outside pass in the same message, in the background, as
+`.claude/models.md` says, and merge its findings with the agents' (which tool found what).
 
 Tell each agent to reply with only its verdict and blocking findings (one line each), not
 the whole report. When all have finished, use those replies (open a file in `docs/sdlc/` only

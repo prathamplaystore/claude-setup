@@ -35,6 +35,11 @@ If a command here fails as "not found", find the real one, fix this file, and re
   numbered **Pending** list from it, "You:" items first. Until `/ship` is done, end it with the
   next workflow stages (for example `/check`, then `/ship`).
 
+## Models
+Available: <TODO: other AI tools the user picked, or none>. How to call them: `.claude/models.md`.
+Per step: <TODO: e.g. check, audit = own helpers + agy; drafts = local>. The user can override
+any time ("use codex for review"); follow that over this line.
+
 ## Workflow
 Stages run one at a time, only when the user invokes them, and each writes
 `docs/sdlc/<stage>.md` and stops: `/scope` → `/design` → `/plan` → `/build` → `/review` → `/qa` →

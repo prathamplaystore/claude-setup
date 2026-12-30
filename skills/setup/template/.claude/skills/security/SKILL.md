@@ -17,4 +17,5 @@ If this harness can't start the `security` agent (Codex, Antigravity, no subagen
 `.claude/agents/security.md` and follow it yourself, looking at the code afresh.
 
 Second opinion: if the user names another model or agent ("review with sonnet", "also ask
-codex"), run that one too, read-only, and merge its findings, marking which found what.
+codex"), or CLAUDE.md `## Models` lists one for this step, run it too as `.claude/models.md`
+says (read-only, one bounded call), and merge its findings, marking which found what.

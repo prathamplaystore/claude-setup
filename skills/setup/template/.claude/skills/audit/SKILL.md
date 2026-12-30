@@ -27,7 +27,9 @@ run), keep it local unless `pr` was given.
 its long outputs stay out of this session. Several targets ("slop and tests", or "all") → one
 agent per target, all in one message, each on its own branch. Give each the target's row,
 these rules and the answer about pushing; each replies with the summary line for
-`docs/sdlc/audits.md` and its branch. Without agents, do it yourself.
+`docs/sdlc/audits.md` and its branch. Without agents, do it yourself. If the user named another model or CLAUDE.md `## Models` lists
+one for audit, run it as a parallel report-only pass (`.claude/models.md`), and treat its
+findings as leads to check, never as changes to apply blindly.
 
 Rules:
 - Every finding needs evidence: `path:line`, a timing, or a command's output. No guesses.

@@ -27,6 +27,8 @@ in `docs/sdlc/`, then stops so you can read them and say what to change.
 | `/review`, `/qa`, `/security` | Run one of `/check`'s checkers on its own | its report |
 
 Heavy work (checks, slices, diagrams, mock-ups) runs in separate helper agents, so this chat
-stays short and sharp. Say "review with <model>" for a second opinion from another model.
+stays short and sharp. Other AI tools you picked at setup (agy, Codex, local models...) are listed in CLAUDE.md
+`## Models` and give second opinions in `/plan`, `/check`, `/review`, `/security` and `/audit`.
+Force one any time: "use codex for review".
 Open work is in `TODOS.md`. Rules go into CLAUDE.md only after you say yes. If a command
 isn't in the `/` menu, ask by name: "run plan".

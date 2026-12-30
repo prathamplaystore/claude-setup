@@ -42,7 +42,8 @@ Write `docs/sdlc/plan.md`:
 - risks and open questions
 
 No implementation code; pseudocode only for genuinely tricky parts. If the user named a
-second model ("challenge it with <model>"), ask it for its own pre-mortem (missing demo path,
+second model ("challenge it with <model>"), or CLAUDE.md `## Models` lists one for plan,
+call it as `.claude/models.md` says and ask it for its own pre-mortem (missing demo path,
 over-slicing, needless abstraction, unchecked assumptions) and apply what holds up.
 Commit only that file as `docs: plan <slug>` (push too if there's an `origin`), so the backup
 has it. Then STOP and hand over: give the user a 3-5 line summary of `docs/sdlc/plan.md`, list the
