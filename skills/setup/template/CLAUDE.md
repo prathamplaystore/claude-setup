@@ -37,7 +37,7 @@ If a command here fails as "not found", find the real one, fix this file, and re
 
 ## Workflow
 Stages run one at a time, only when the user invokes them, and each writes
-`docs/sdlc/<stage>.md` and stops: `/scope` → `/plan` → `/build` → `/review` → `/qa` →
+`docs/sdlc/<stage>.md` and stops: `/scope` → `/design` → `/plan` → `/build` → `/review` → `/qa` →
 `/security` → `/ship`. `/check` runs review, qa and security at once. Also: `/looks` (UI
 changed), `/audit <target>` (clean-up, e.g. weekly). `/setup help` explains every step.
 Run `/verify` before saying any work is done.

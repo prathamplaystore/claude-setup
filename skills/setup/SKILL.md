@@ -105,7 +105,8 @@ the commit used, and the backup URL. Then:
 
 ```
 /scope <idea>   sharpen the idea and define "done"     → docs/sdlc/scope.md
-/plan           design, files, edge cases; no code     → plan.md
+/design         users, voice, flows, mock (+ hi-fi)    → design.md
+/plan           architecture, files, edge cases; no code → plan.md
 /build          implement until /verify passes          → build-notes.md
 /check          /review + /qa + /security at once, as independent agents
 /ship           check every gate, commit, tag, push

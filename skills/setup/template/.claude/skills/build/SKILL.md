@@ -17,6 +17,9 @@ means re-plan that part before building) and commit it.
   the stack and project type, those commands in `.claude/settings.json` `permissions.allow`,
   the workflow files in the formatter's ignore file, and Vitest-style runners excluding
   `tests/e2e/` and `tests/looks/`. It's done when `/verify` passes.
+- If `docs/sdlc/design.md` exists, match it: the chosen layout and flows, the voice for every
+  user-facing word (labels, help, errors), and the style sheet's values. Never copy code from
+  `docs/design/`: it's a picture.
 - Touch only the files the plan lists. Write or adjust tests for new behaviour as you go.
 - Keep going until `/verify` passes (lint, types, tests, build). Never weaken a test to pass.
 - **Parallel:** if two or more slices depend on nothing unfinished and touch different files,

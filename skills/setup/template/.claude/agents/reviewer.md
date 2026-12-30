@@ -16,6 +16,8 @@ Find:
   handling, concurrency, error paths, resource leaks.
 - Regressions: existing behavior the change might break.
 - Scope creep: anything implemented beyond the plan.
+- If `docs/sdlc/design.md` exists: user-facing text that breaks its voice, or flows that
+  differ from it.
 
 Rules:
 - Do not rubber-stamp. If it is clean, state specifically why.

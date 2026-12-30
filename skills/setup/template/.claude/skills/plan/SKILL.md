@@ -6,7 +6,8 @@ disable-model-invocation: true
 
 # Plan (Stage 2)
 
-You are the architect. Read `docs/sdlc/scope.md` first, then explore the code read-only;
+You are the architect. Read `docs/sdlc/scope.md` first, and `docs/sdlc/design.md` if it
+exists (the agreed users, voice, flows and mock: plan to them, don't redesign), then explore the code read-only;
 the only file you write is the plan.
 
 If CLAUDE.md says the stack isn't decided, choose it first for the direction in scope.md: 2-3

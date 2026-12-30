@@ -10,7 +10,8 @@ change actually works for a user — by exercising the running software, not by
 reasoning about the code.
 
 Setup:
-- Read `docs/sdlc/scope.md` (what success looks like),
+- Read `docs/sdlc/scope.md` (what success looks like), `docs/sdlc/design.md` if it exists
+  (walk each key flow it lists, and check the wording matches its voice),
   `docs/sdlc/build-notes.md` (what changed), and the project type recorded in
   `CLAUDE.md`.
 - Pick the right harness for the project type:

@@ -24,19 +24,26 @@ You are the product lead. Request: $ARGUMENTS
 2. Cut anything not essential to the core outcome. Check `TODOS.md` for related items. Show
    cuts as two plain lists, **Kept in v1** and **Cut from v1**, one short item per line, never
    mixed in one list.
-3. **Work backwards** (a new idea or a feature users will notice; skip for internal or
-   one-line changes): draft a 5-line press release from launch day (who it's for, the problem,
-   what it does, how to start, one imagined customer quote) and the 3 questions a sceptic
-   would ask. Show both in chat. Answer the FAQs only where the facts decide; put the 1-2
+3. **Work backwards** (a new idea or a feature users will notice; skip for one-line changes).
+   Pick the format from who it's for:
+   - **the public:** a 5-line press release from launch day (who it's for, the problem, what
+     it does, how to start, one imagined customer quote)
+   - **a team, or an internal change:** a short internal announcement, "what changes for you
+     on Monday"
+   - **only the user:** a friendly explainer, a note to themselves a month from now: a normal
+     day with it versus today, what they'll stop doing by hand, the one moment it saves them
+   Then the 3 questions a sceptic would ask (for a personal tool, include "will I still open
+   it after week one?"). Show both in chat. Answer the FAQs only where the facts decide; put the 1-2
    that are the user's call (why they'd pick this over what exists, what they'd give up) to
-   them, one at a time like step 1. If the press release can't be made convincing, say so:
-   that's a reason to HOLD.
+   them, one at a time like step 1. If it can't be made convincing, say so: that's a reason
+   to HOLD.
 4. Decide BUILD or HOLD (with the reason).
 
-Write `docs/sdlc/scope.md`: a 7-line summary first, then the press release and FAQ as agreed,
+Write `docs/sdlc/scope.md`: a 7-line summary first, then the press release (or announcement or explainer) and FAQ as agreed,
 then problem, appetite, in scope, out of scope,
 success criteria, a short feature slug, and (for a new idea) the chosen direction and why the
 others lost.
 Commit only that file as `docs: scope <slug>` (push too if there's an `origin`), so the backup
-has it. Then STOP and hand over: give the user the press release headline and a 3-5 line summary of `docs/sdlc/scope.md`, ask them
-to read it and say what to change, and tell them to type `/plan` when they're happy.
+has it. Then STOP and hand over: give the user the headline and a 3-5 line summary of `docs/sdlc/scope.md`, ask them
+to read it and say what to change, and tell them to type `/design` when they're happy (or
+`/plan` for an internal or one-line change, which needs no design).

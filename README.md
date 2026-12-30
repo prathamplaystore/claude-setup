@@ -9,7 +9,7 @@ independent reviewers, a format hook, pre-approved safe commands, a first commit
 yes at the start) a private GitHub backup.
 
 ```
-/setup  →  /scope  →  /plan  →  /build  →  /check  →  /ship
+/setup  →  /scope  →  /design  →  /plan  →  /build  →  /check  →  /ship
 ```
 
 ## Install
@@ -119,7 +119,7 @@ and stops so you can read it: that's where changing your mind is cheap. Steps ru
 type them, so they cost no context until then.
 
 ```
-/scope → /plan → /build → /check (= /review + /qa + /security at once) → /ship
+/scope → /design → /plan → /build → /check (= /review + /qa + /security at once) → /ship
 any time: /verify · when the UI changed: /looks · clean-ups: /audit <target>
 ```
 
@@ -132,13 +132,25 @@ out who it's for, the **appetite** (how much time this is worth: an afternoon, a
 week or two; a budget, not an estimate), the problem in one sentence, the smallest version worth shipping, what's
 explicitly out, and how you'll know it worked. It skips what the code already answers and asks
 the rest one question at a time, with its recommended answer first. For a new idea or a feature users will notice it then **works backwards**: it shows you a
-5-line launch-day press release and the three questions a sceptic would ask, and asks you the
+5-line launch-day press release (an internal announcement for a team change, or a friendly
+explainer if the tool is just for you) and the three questions a sceptic would ask, and asks you the
 ones only you can answer (why you'd pick this over what exists, what you'd give up). If the
-press release can't be made convincing, that's a reason to hold. Ends with BUILD or HOLD.
+story can't be made convincing, that's a reason to hold. Ends with BUILD or HOLD.
 *Example:* `/scope let users export their habits` → a CSV export of the current month, no
 date picker yet, done when the file opens in Excel with the right rows.
 
-### `/plan`: design it, no code
+### `/design`: users, voice and a mock
+Defines 1-2 users and the job each needs done, then the **voice and writing style** for them:
+tone, words to use and avoid, how errors read, with sample lines you can adjust. It maps up to
+three key flows, then mocks the experience in the form that fits: two clickable wireframe
+layouts in one HTML file for screens, sample terminal sessions for a CLI, sample conversations
+for a bot, sample requests and errors for an API. You pick or mix. Optionally it makes two
+**high-fidelity** looks for the main screens (or the final output formatting for a CLI or bot)
+and records the chosen colours, fonts and spacing. The voice rules go into CLAUDE.md, and
+`/build`, `/review` and `/qa` hold the work to the design. The mocks are pictures, never app
+code. Skipped for internal or one-line changes.
+
+### `/plan`: the engineering plan, no code
 For a new project it first picks the stack for the chosen direction (options, a boring default
 unless there's a reason, and why), and makes slice 1 "scaffold it and get every check passing".
 The plan must fit `/scope`'s appetite: if it doesn't, scope gets cut, not the time stretched.
@@ -257,7 +269,7 @@ skills/setup/HELP.md     what /setup help shows
 skills/setup/template/   what /setup copies into a project
   CLAUDE.md  AGENTS.md  TODOS.md
   .claude/settings.json  .claude/hooks/format.py
-  .claude/skills/        scope plan build check review qa security ship verify audit looks
+  .claude/skills/        scope design plan build check review qa security ship verify audit looks
   .claude/agents/        reviewer qa security test-audit looks
 ```
 
