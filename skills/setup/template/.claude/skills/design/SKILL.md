@@ -23,18 +23,23 @@ scope.md doesn't already answer.
    Show 3 sample lines in that voice (a success, an empty state, an error) and let the user adjust.
 3. **Key flows:** at most 3, as numbered plain steps from the user's first action to the job done.
 4. **Mock it**, in the form that fits the product type:
-   - **Screens (web, app):** 2 genuinely different wireframe layouts in one self-contained
-     HTML file, `docs/design/wireframes.html`: grey boxes, real words in the agreed voice,
+   - **Screens (web, app):** 2 genuinely different wireframe layouts, each a self-contained
+     HTML file: grey boxes, real words in the agreed voice,
      clickable between screens, phone width if users are on phones. Open it for the user, or
      give them the path.
    - **CLI:** sample terminal sessions: the commands, `--help`, success output and 2-3 errors,
      exactly as printed.
    - **Bot:** 2-3 sample conversations, including a misunderstanding and a failure.
    - **API:** sample requests and responses, naming style, and the error format with real messages.
+   **Make the options in agents** (if you can start agents): one agent per option, all in one
+   message, each given the users, voice, flows and its own file (`docs/design/wireframe-a.html`,
+   `-b.html`; for text mocks, `docs/design/mock-a.md`, `-b.md`), replying with a 2-line
+   description. Show the user those descriptions and the paths, not the files.
    The user picks one, mixes them ("A's layout with B's empty state") or redirects.
 5. **High fidelity (optional, screens or formatted output):** ask "Want 2 high-fidelity looks
    for the main screens? (yes/no)". On a yes, make 2 visual directions for 1-2 key screens
-   (colours, fonts, spacing, real content) in `docs/design/hifi.html`; for a CLI or bot, the
+   (colours, fonts, spacing, real content), one agent per direction as in step 4, in
+   `docs/design/hifi-a.html` and `-b.html`; for a CLI or bot, the
    final formatting (colours, symbols, tables, emoji, buttons). The user picks or mixes.
    Record the choice as a small style sheet: colours, fonts, spacing, corner style.
 

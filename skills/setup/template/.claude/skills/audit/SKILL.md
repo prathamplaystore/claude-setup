@@ -23,6 +23,12 @@ run), keep it local unless `pr` was given.
 | deps | Patch and minor updates; read changelogs for anything risky | `/verify` passes |
 | fuzz | Generated, malformed and huge inputs at the entry points; each crash becomes a failing test, then a fix | every crash has a test |
 
+**Run the work in an agent** (if you can start agents), in its own git worktree, so the hunt and
+its long outputs stay out of this session. Several targets ("slop and tests", or "all") → one
+agent per target, all in one message, each on its own branch. Give each the target's row,
+these rules and the answer about pushing; each replies with the summary line for
+`docs/sdlc/audits.md` and its branch. Without agents, do it yourself.
+
 Rules:
 - Every finding needs evidence: `path:line`, a timing, or a command's output. No guesses.
 - **Report only:** write the findings, ranked, to `docs/sdlc/audits.md` and stop. Change nothing.

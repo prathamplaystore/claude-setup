@@ -9,7 +9,10 @@ disable-model-invocation: true
 You are the architect. Read `docs/sdlc/scope.md` first, and `docs/sdlc/design.md` if it
 exists (the agreed users, voice, flows and mock: plan to them, don't redesign), and
 `docs/sdlc/explain/README.md` if it exists (every unhappy path there needs a handling), then explore the code read-only;
-the only file you write is the plan.
+the only file you write is the plan. In an existing codebase, if you can start agents, send 2-3
+read-only explore agents at once, one per area the change touches, each replying with the
+facts that matter (with `path:line`), and plan from their replies instead of reading
+everything here.
 
 If CLAUDE.md says the stack isn't decided, choose it first for the direction in scope.md: 2-3
 options with trade-offs, your pick, and why. Prefer the boring, well-trodden default unless scope

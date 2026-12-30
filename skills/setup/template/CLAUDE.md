@@ -41,6 +41,9 @@ Stages run one at a time, only when the user invokes them, and each writes
 `/security` → `/ship`. `/check` runs review, qa and security at once. Also: `/explain <flows|plan|built>` (optional diagrams, after design, plan or build),
 `/looks` (UI changed), `/audit <target>` (clean-up, e.g. weekly). `/setup help` explains every step.
 Run `/verify` before saying any work is done.
+Keep this session light: work that needs no back-and-forth with the user (exploring code,
+checks, slices, mocks, diagrams, research) goes to agents, in parallel when independent, and
+they reply with short summaries. Without agents, do it yourself and report only the summary.
 Each step's instructions are in `.claude/skills/<step>/SKILL.md`. Without slash commands, the
 user asks by name ("run review") and you follow that file. Without subagents, do review, qa
 and security as a separate fresh pass that re-reads the code, and say it wasn't independent.

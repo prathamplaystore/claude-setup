@@ -22,10 +22,13 @@ means re-plan that part before building) and commit it.
   `docs/design/`: it's a picture.
 - Touch only the files the plan lists. Write or adjust tests for new behaviour as you go.
 - Keep going until `/verify` passes (lint, types, tests, build). Never weaken a test to pass.
-- **Parallel:** if two or more slices depend on nothing unfinished and touch different files,
-  and you can start agents, give each its own agent in its own git worktree, all in one
-  message. Merge their branches yourself, then run `/verify` on the whole. Slices that share
-  files or depend on another run in order, by you. Without agents, do them in order.
+- **Each slice in its own agent** (if you can start agents), so this session only holds the
+  plan and short summaries. Give the agent its slice from plan.md, the rules above, and the
+  CLAUDE.md commands to run itself until they pass (an agent can't call `/verify`). It replies
+  with: files changed, checks run and their result, anything it couldn't do. Slices that depend
+  on nothing unfinished and touch different files run at the same time, each in its own git
+  worktree, all in one message; merge their branches yourself. The rest run one after another.
+  Run `/verify` on the whole after each merge. Without agents, do the slices yourself in order.
 - Never deploy or publish here. If the plan has a slice that goes live, skip it and move its
   steps to a `## Go live` section in plan.md for `/ship`.
 - If something outside the plan seems needed, don't do it: note it in

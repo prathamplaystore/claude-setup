@@ -14,7 +14,9 @@ You are the product lead. Request: $ARGUMENTS
    a chat bot or a browser extension. For each: who it suits, effort, cost to run, the biggest
    risk. Recommend one first. Add what the user didn't ask for but should know: existing tools
    or APIs that make it easier (or already do it), a sharper angle, a hard constraint (app store
-   review, API prices or limits, scraping rules). Let the user pick or redirect, then go on.
+   review, API prices or limits, scraping rules). If that needs web research, give it to one agent
+   (if you can start agents) that replies with the findings and links in a few lines. Let the
+   user pick or redirect, then go on.
 1. Work out who it is for, the problem in one sentence, the smallest version worth shipping,
    what we are explicitly NOT doing, how we'll know it worked, and the **appetite**: how much
    time it's worth (an afternoon, a few days, a week or two), a budget to cut scope to, not an

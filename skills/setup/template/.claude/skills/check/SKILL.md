@@ -10,7 +10,9 @@ Start the `reviewer`, `qa` and `security` agents in parallel, in ONE message, ea
 task in its skill (`.claude/skills/review/SKILL.md`, `qa/`, `security/`). Add `looks` if the UI
 changed in a web app. Pass on a second model if the user named one ("check with sonnet").
 
-When all have finished, read their files in `docs/sdlc/` and report one verdict: **READY**, or
+Tell each agent to reply with only its verdict and blocking findings (one line each), not
+the whole report. When all have finished, use those replies (open a file in `docs/sdlc/` only
+to settle something unclear) and report one verdict: **READY**, or
 **NOT READY** with each blocking finding (from which check) and what to fix. Change no code.
 
 Without subagents, run the checks one after another yourself, following each agent's file in
