@@ -121,6 +121,7 @@ the commit used, and the backup URL. Then:
 /check          /review + /qa + /security at once, as independent agents
 /ship           check every gate, commit, tag, push
 /explain flows|plan|built: optional diagrams after design, plan or build
+/personas: optional, after /check: beginner-to-power-user personas use the app end to end
 /verify any time · /audit <target> for clean-ups (slop weekly, tests monthly) · /looks when UI changed
 ```
 

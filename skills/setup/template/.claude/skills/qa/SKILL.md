@@ -12,8 +12,7 @@ The file `docs/sdlc/qa.md` is the required deliverable: the user asked for it, a
 stage reads it from disk. Start it with `Feature: <slug from scope.md>` so `/ship` can tell
 it's current. Write it even when the answer is "nothing to review" or "not applicable", then
 return a three-line summary. If the product has screens (web, desktop or mobile), end the summary
-with: "Optional: try it like a user (needs a browser or computer-use tool, best run in the main
-session)." Do only this step, then stop.
+with: "Optional: `/personas` to try it as beginner-to-power-user personas." Do only this step, then stop.
 
 If this harness can't start the `qa` agent (Codex, Antigravity, no subagents), read
 `.claude/agents/qa.md` and follow it yourself, looking at the code afresh.

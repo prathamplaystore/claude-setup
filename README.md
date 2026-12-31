@@ -28,7 +28,7 @@ most other coding agents.
 | `/check` | Three independent checkers test it | Read the verdict | READY or NOT READY, with what to fix |
 | `/ship` | Saves, backs up and (if planned) puts it live | Say yes twice | A tagged release, and the live link |
 
-Optional extras: `/explain` (diagrams), `/audit` (clean-ups), `/verify` (quick health check),
+Optional extras: `/explain` (diagrams), `/personas` (pretend users try the app), `/audit` (clean-ups), `/verify` (quick health check),
 `/looks` (did the screens change by accident?). Type `/setup help` any time for a one-screen guide.
 
 ## Install
@@ -154,10 +154,12 @@ judge the result, not the intentions:
   breaks the CSV export".
 - **QA:** uses the real app the way a person would, on desktop and phone sizes, including every
   "what can go wrong" path. *Example:* "on a small phone the Export button is hidden".
-- **Try it like a user (optional, asked after the checks):** the AI plays each person from your
-  design and clicks through the real app with a browser (or computer use for desktop apps), with
-  only their goal in mind, and notes where they got stuck. *Example:* "Maya didn't know that
-  Finalize moves files, so she stopped". Uses test data only.
+- **`/personas` (optional, offered after the checks):** 5-6 pretend users, from someone who
+  has never opened a terminal to someone who could reverse engineer the app, each played by its
+  own agent. Each starts from installing, then tries everything that person would find, and
+  notes what breaks and what works but confuses them. *Example:* "the beginner didn't know that
+  Finalize moves files, so she stopped". One merged list in `docs/sdlc/qa/`, with screenshots.
+  Uses test data only.
 - **Security:** looks for ways someone could misuse it. *Example:* "changing the number in the
   link shows another user's data".
 
@@ -214,6 +216,7 @@ AI agents get worse as a conversation fills up. So any work that doesn't need yo
 
 - `/check`: review, QA and security run as three helpers at once.
 - `/explain`: one helper per diagram, all at once.
+- `/personas`: one helper per pretend user, all at once, each in its own browser.
 - `/build`: each slice is built by its own helper. Independent slices run at the same time,
   each in its own copy of the project, then get merged.
 - `/verify`: a helper runs the checks and returns only the table and the errors, not pages of logs.
@@ -308,8 +311,8 @@ skills/setup/template/   what /setup copies into a project
   CLAUDE.md  AGENTS.md  TODOS.md
   .claude/models.md      how to call other AI tools, read only when needed
   .claude/settings.json  .claude/hooks/format.py
-  .claude/skills/        scope design explain plan build check review qa security ship verify audit looks
-  .claude/agents/        reviewer qa security test-audit looks explainer verifier
+  .claude/skills/        scope design explain plan build check review qa personas security ship verify audit looks
+  .claude/agents/        reviewer qa persona security test-audit looks explainer verifier
 ```
 
 To change how the steps behave, edit the files in `skills/setup/template/`. Helpers use your

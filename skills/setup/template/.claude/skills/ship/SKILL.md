@@ -9,7 +9,8 @@ disable-model-invocation: true
 You are the release engineer. Check, and STOP at the first failure:
 - `/verify` passes (lint, types, tests, build).
 - `docs/sdlc/review.md`: no open Critical or Major findings.
-- `docs/sdlc/qa.md`: no open Blocker or Major failures.
+- `docs/sdlc/qa.md`: no open Blocker or Major failures. If `docs/sdlc/qa/README.md` exists (from
+  `/personas`) and is for this feature, no open Blocker there either.
 - `docs/sdlc/security.md`: no open Critical or High findings.
 - `docs/sdlc/looks.md`, if the UI changed in a web app: no unintended regressions.
 - Each of these files starts with `Feature: <slug>` matching `scope.md`. A missing or older one

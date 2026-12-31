@@ -50,23 +50,8 @@ Visual once-over (web apps only, after the functional tests):
 - (Pixel-by-pixel comparison against baselines is a separate gate — `/looks` —
   don't duplicate it here.)
 
-Try it like a user (only when the task says to; usually run from the main session, since
-helper agents often lack browser or computer-use tools):
-- Tool: the harness's own browser if there is one (the Claude app's built-in browser, Claude in
-  Chrome, Antigravity's browser), else a Playwright MCP, else a headed Playwright script run
-  one step at a time with a screenshot you look at after each step. A desktop app: open the
-  real built app with computer use; without it, say so and skip.
-- Who: each user in `docs/sdlc/design.md` (or the "For" line in scope.md), one session each,
-  at most ~15 actions. Give them only their one job as the goal ("Maya wants to clear the
-  WhatsApp copies from her Goa folder") and start on the first screen, knowing nothing of the code.
-- Act only through what is on screen, as that person would. Note every hesitation, confusing
-  word, dead end, error, slow wait or step that needed knowledge they wouldn't have.
-- Safety: local app (or a staging site the user named) and test data only: sample files in a
-  scratch folder, test accounts from the project's seed files. Never real accounts or personal
-  files, never pay, send or delete anything outside that sandbox.
-- Write `## Tried like a user` in `docs/sdlc/qa.md`: per user, the goal, finished yes/no,
-  number of steps, and each friction point with a screenshot in `docs/sdlc/screens/try-*.png`
-  and a severity. A user who can't finish their one job is a Blocker.
+(Trying the app as different kinds of users, from beginner to power user, is a separate
+optional step, `/personas`; don't duplicate it here.)
 
 Rules:
 - Do NOT modify application/product code to make a test pass. If the app is
