@@ -154,6 +154,10 @@ judge the result, not the intentions:
   breaks the CSV export".
 - **QA:** uses the real app the way a person would, on desktop and phone sizes, including every
   "what can go wrong" path. *Example:* "on a small phone the Export button is hidden".
+- **Try it like a user (optional, asked after the checks):** the AI plays each person from your
+  design and clicks through the real app with a browser (or computer use for desktop apps), with
+  only their goal in mind, and notes where they got stuck. *Example:* "Maya didn't know that
+  Finalize moves files, so she stopped". Uses test data only.
 - **Security:** looks for ways someone could misuse it. *Example:* "changing the number in the
   link shows another user's data".
 
